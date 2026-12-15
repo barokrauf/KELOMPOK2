@@ -9,1482 +9,44 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --primary: #059669;
-            --primary-light: #10b981;
-            --primary-dark: #047857;
-            --primary-soft: rgba(16, 185, 129, 0.14);
-            --accent: #f97316;
-            --accent-dark: #ea580c;
-            --accent-soft: rgba(249, 115, 22, 0.14);
-            --bg: #f3f8f6;
-            --bg-alt: #e6f1ec;
-            --surface: #ffffff;
-            --surface-elevated: #f8fcfb;
-            --text: #0f172a;
-            --text-muted: #475569;
-            --border: #cbd5e1;
-            --danger: #dc2626;
-            --danger-hover: #b91c1c;
-            --success: #059669;
-            --radius: 18px;
-            --radius-sm: 11px;
-            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
-            --shadow-lg: 0 22px 40px -12px rgba(5, 150, 105, 0.18), 0 8px 18px -8px rgba(249, 115, 22, 0.10);
-            --transition: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        body.dark-mode {
-            --bg: #070d19;
-            --bg-alt: #0f172a;
-            --surface: #152036;
-            --surface-elevated: #1c2b47;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: #283856;
-            --primary-soft: rgba(16, 185, 129, 0.18);
-            --accent-soft: rgba(249, 115, 22, 0.20);
-            --shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
-            --shadow-lg: 0 24px 42px rgba(0, 0, 0, 0.68);
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: background-color var(--transition), color var(--transition);
-        }
-
-        h1, h2, .page-header h1, .section-header h2, .text-center {
-            font-family: var(--font-display);
-        }
-
-        main {
-            flex: 1;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--primary-light);
-            outline-offset: 2px;
-        }
-
-        .container {
-            width: 92%;
-            max-width: 1160px;
-            margin: 0 auto;
-        }
-
-        .page-view {
-            display: none;
-        }
-
-        .page-view.active {
-            display: block;
-            animation: fadeUp 0.28s ease;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Navbar */
-        .navbar {
-            background-color: var(--surface);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 74px;
-            gap: 16px;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.38rem;
-            font-weight: 800;
-            color: var(--text);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: -0.02em;
-            flex-shrink: 0;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1.5px solid var(--border);
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.18);
-            flex-shrink: 0;
-        }
-
-        .logo-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .logo span {
-            color: var(--primary-light);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.93rem;
-            padding: 6px 2px;
-            border-bottom: 2px solid transparent;
-            transition: all var(--transition);
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--primary-light);
-            border-bottom-color: var(--primary-light);
-        }
-
-        .btn-nav {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #ffffff !important;
-            padding: 9px 16px !important;
-            border-radius: var(--radius-sm) !important;
-            border-bottom: none !important;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
-        }
-
-        .btn-nav:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.38);
-        }
-
-        .nav-account-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: var(--surface-elevated);
-            border: 1px solid var(--border);
-            padding: 7px 13px !important;
-            border-radius: 999px !important;
-            border-bottom: 1px solid var(--border) !important;
-        }
-
-        .nav-account-pill.active,
-        .nav-account-pill:hover {
-            border-color: var(--primary-light) !important;
-            background: var(--primary-soft);
-        }
-
-        .nav-actions {
-            display: flex;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .icon-btn {
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            color: var(--text);
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            font-size: 1rem;
-            transition: all var(--transition);
-        }
-
-        .icon-btn:hover {
-            border-color: var(--primary-light);
-            color: var(--primary-light);
-            background: var(--primary-soft);
-        }
-
-        .mobile-only {
-            display: none;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 64px 0;
-            background:
-                radial-gradient(circle at 82% 22%, rgba(16, 185, 129, 0.16), transparent 46%),
-                radial-gradient(circle at 16% 80%, rgba(249, 115, 22, 0.13), transparent 42%);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.35fr 0.95fr;
-            gap: 44px;
-            align-items: center;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--primary-soft);
-            color: var(--primary-light);
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 7px 14px;
-            border-radius: 999px;
-            margin-bottom: 18px;
-            border: 1px solid rgba(16, 185, 129, 0.30);
-        }
-
-        .hero-content h1 {
-            font-size: 2.7rem;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-            margin-bottom: 18px;
-        }
-
-        .hero-content h1 span {
-            background: linear-gradient(135deg, var(--primary-light), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-content p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 28px;
-            max-width: 580px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .hero-stats-card {
-            background: var(--surface);
-            padding: 28px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-stats-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent));
-        }
-
-        .hero-stats-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .hero-stats-card h3 i {
-            color: var(--accent);
-        }
-
-        .stat-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 13px 14px;
-            margin-bottom: 10px;
-            background: var(--surface-elevated);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            gap: 12px;
-        }
-
-        .stat-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .stat-value {
-            color: var(--primary-light);
-            font-size: 1.15rem;
-            font-weight: 800;
-            text-align: right;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 22px;
-            border-radius: var(--radius-sm);
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            transition: all var(--transition);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.30);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.40);
-        }
-
-        .btn-accent {
-            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.30);
-        }
-
-        .btn-accent:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.40);
-        }
-
-        .btn-outline {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary-light);
-            color: var(--primary-light);
-            background: var(--primary-soft);
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: #ffffff;
-            padding: 0 14px;
-            min-width: 44px;
-        }
-
-        .btn-danger:hover {
-            background: var(--danger-hover);
-        }
-
-        .btn-sm {
-            padding: 8px 14px;
-            font-size: 0.85rem;
-        }
-
-        .btn-full {
-            width: 100%;
-        }
-
-        /* Sections & Cards */
-        .section {
-            padding: 62px 0;
-        }
-
-        .bg-alt {
-            background-color: var(--bg-alt);
-        }
-
-        .section-intro {
-            text-align: center;
-            max-width: 640px;
-            margin: -18px auto 36px;
-            color: var(--text-muted);
-            font-size: 0.96rem;
-        }
-
-        .text-center {
-            text-align: center;
-            margin-bottom: 28px;
-            font-size: 1.9rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .section-header h2 {
-            font-size: 1.65rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .link-arrow {
-            color: var(--primary-light);
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: gap var(--transition);
-        }
-
-        .link-arrow:hover {
-            gap: 10px;
-        }
-
-        .campaign-grid,
-        .features-grid,
-        .summary-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        /* Alur Langkah */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
-
-        .step-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 22px;
-            box-shadow: var(--shadow);
-            transition: transform var(--transition), border-color var(--transition);
-        }
-
-        .step-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary-light);
-        }
-
-        .step-number {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.9rem;
-            display: grid;
-            place-items: center;
-            margin-bottom: 12px;
-        }
-
-        .step-card:nth-child(even) .step-number {
-            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-        }
-
-        .step-card h3 {
-            font-size: 1.05rem;
-            margin-bottom: 6px;
-        }
-
-        .step-card p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-
-        /* Kolom Kartu Kampanye */
-        .campaign-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-        }
-
-        .campaign-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary-light);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .camp-banner {
-            padding: 16px 22px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(135deg, rgba(5, 150, 105, 0.14), rgba(249, 115, 22, 0.06));
-        }
-
-        .camp-banner[data-cat="Pendidikan"] {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(16, 185, 129, 0.08));
-        }
-
-        .camp-banner[data-cat="Lingkungan"] {
-            background: linear-gradient(135deg, rgba(5, 150, 105, 0.18), rgba(132, 204, 22, 0.08));
-        }
-
-        .camp-banner[data-cat="Kesehatan"] {
-            background: linear-gradient(135deg, rgba(225, 29, 72, 0.15), rgba(249, 115, 22, 0.08));
-        }
-
-        .camp-banner[data-cat="Bencana Alam"] {
-            background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(234, 88, 12, 0.08));
-        }
-
-        .camp-cat {
-            background: var(--surface);
-            color: var(--primary-light);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            border: 1px solid var(--border);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .camp-verified {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--success);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .camp-body {
-            padding: 22px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .campaign-card h3 {
-            font-size: 1.18rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            line-height: 1.35;
-        }
-
-        .camp-desc {
-            color: var(--text-muted);
-            font-size: 0.91rem;
-            margin-bottom: 18px;
-        }
-
-        .camp-organizer-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            background: var(--surface-elevated);
-            padding: 8px 12px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            margin-bottom: 14px;
-        }
-
-        .camp-organizer-box i {
-            color: var(--accent);
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: var(--bg-alt);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent));
-            border-radius: 999px;
-            transition: width 0.45s ease;
-        }
-
-        .camp-funding-grid {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 8px;
-            align-items: end;
-            margin-bottom: 18px;
-        }
-
-        .camp-funding-label {
-            display: block;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .camp-funding-amount {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--text);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .camp-percent-pill {
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
-
-        .card-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        /* Summary Cards */
-        .summary-card-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--primary-light);
-            border-radius: var(--radius);
-            padding: 24px;
-            box-shadow: var(--shadow);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            transition: transform var(--transition), box-shadow var(--transition);
-        }
-
-        .summary-card-item:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .summary-card-item.is-success {
-            border-left-color: #0284c7;
-        }
-
-        .summary-card-item.is-accent {
-            border-left-color: var(--accent);
-        }
-
-        .summary-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: var(--primary-soft);
-            color: var(--primary-light);
-            display: grid;
-            place-items: center;
-            font-size: 1.3rem;
-            flex-shrink: 0;
-        }
-
-        .summary-card-item.is-success .summary-icon {
-            background: rgba(2, 132, 199, 0.14);
-            color: #0284c7;
-        }
-
-        .summary-card-item.is-accent .summary-icon {
-            background: var(--accent-soft);
-            color: var(--accent);
-        }
-
-        .summary-card-item h2 {
-            font-family: var(--font-body);
-            font-size: 1.48rem;
-            font-weight: 800;
-            margin-top: 2px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .empty-state {
-            grid-column: 1 / -1;
-            background: var(--surface);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius);
-            padding: 40px 24px;
-            text-align: center;
-            color: var(--text-muted);
-        }
-
-        /* Filter & Forms */
-        .page-header {
-            margin-bottom: 28px;
-        }
-
-        .page-header h1 {
-            font-size: 2.05rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-            letter-spacing: -0.02em;
-        }
-
-        .page-header p {
-            color: var(--text-muted);
-            max-width: 720px;
-        }
-
-        .filter-bar {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-            background: var(--surface);
-            padding: 16px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-
-        .search-box {
-            flex: 1;
-            min-width: 240px;
-            position: relative;
-        }
-
-        .search-box > i {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--primary-light);
-            pointer-events: none;
-        }
-
-        .input-icon-wrap {
-            position: relative;
-        }
-
-        .input-icon-wrap > i.leading-icon {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            pointer-events: none;
-            transition: color var(--transition);
-        }
-
-        .input-icon-wrap input:focus + i.leading-icon,
-        .input-icon-wrap:focus-within > i.leading-icon {
-            color: var(--primary-light);
-        }
-
-        .input-icon-wrap input.has-leading {
-            padding-left: 40px;
-        }
-
-        .input-icon-wrap input.has-trailing {
-            padding-right: 42px;
-        }
-
-        .eye-btn {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-        }
-
-        .eye-btn:hover {
-            color: var(--primary-light);
-            background: var(--primary-soft);
-        }
-
-        .search-box input,
-        .filter-bar select,
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--surface-elevated);
-            color: var(--text);
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
-        }
-
-        .search-box input:focus,
-        .filter-bar select:focus,
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary-light);
-            background: var(--surface);
-            box-shadow: 0 0 0 4px var(--primary-soft);
-            outline: none;
-        }
-
-        .search-box input {
-            padding-left: 42px;
-        }
-
-        .filter-bar select {
-            width: auto;
-            min-width: 210px;
-            font-weight: 600;
-        }
-
-        .form-container {
-            max-width: 720px;
-        }
-
-        .card-form {
-            background: var(--surface);
-            padding: 30px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
-            transition: transform var(--transition), border-color var(--transition);
-        }
-
-        .card-form:hover {
-            border-color: rgba(16, 185, 129, 0.55);
-        }
-
-        .card-form::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light));
-        }
-
-        .card-form.is-accent-top::before {
-            background: linear-gradient(90deg, var(--primary-light), var(--accent));
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 600;
-            margin-bottom: 7px;
-            font-size: 0.92rem;
-        }
-
-        .form-group label i {
-            color: var(--primary-light);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .quick-amounts {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .chip-btn {
-            background: var(--surface-elevated);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 7px 6px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: var(--font-body);
-            transition: all var(--transition);
-        }
-
-        .chip-btn:hover {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-            color: var(--accent);
-        }
-
-        .error-msg {
-            color: var(--danger);
-            font-size: 0.82rem;
-            display: block;
-            margin-top: 4px;
-            min-height: 16px;
-        }
-
-        .info-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-            background: var(--primary-soft);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            padding: 16px 20px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 24px;
-            font-size: 0.92rem;
-        }
-
-        /* Halaman Akun & Kolom Hidup */
-        .account-stepper {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 28px;
-        }
-
-        .stepper-col {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: var(--shadow);
-            transition: all var(--transition);
-        }
-
-        .stepper-col.is-active {
-            border-color: var(--primary-light);
-            background: linear-gradient(135deg, var(--surface), var(--primary-soft));
-        }
-
-        .stepper-col.is-done {
-            border-color: var(--success);
-        }
-
-        .stepper-badge {
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            background: var(--bg-alt);
-            color: var(--text-muted);
-            font-weight: 800;
-            font-size: 0.85rem;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .stepper-col.is-active .stepper-badge {
-            background: var(--primary-light);
-            color: #ffffff;
-        }
-
-        .stepper-col.is-done .stepper-badge {
-            background: var(--success);
-            color: #ffffff;
-        }
-
-        .stepper-text strong {
-            display: block;
-            font-size: 0.9rem;
-        }
-
-        .stepper-text span {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .auth-grid {
-            display: grid;
-            grid-template-columns: 0.92fr 1.18fr;
-            gap: 28px;
-            align-items: start;
-        }
-
-        .card-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .live-payout-preview {
-            background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
-            color: #ffffff;
-            padding: 16px 18px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 8px 18px rgba(4, 120, 87, 0.24);
-        }
-
-        .live-payout-preview small {
-            display: block;
-            font-size: 0.74rem;
-            opacity: 0.88;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .live-payout-preview strong {
-            font-size: 1rem;
-            font-weight: 800;
-        }
-
-        .live-payout-chip {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .profile-header-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 26px;
-            box-shadow: var(--shadow);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin-bottom: 28px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .profile-header-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent));
-        }
-
-        .profile-info {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .profile-avatar-lg {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #ffffff;
-            font-size: 1.35rem;
-            font-weight: 800;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .bank-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--surface-elevated);
-            border: 1px solid var(--border);
-            padding: 5px 11px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-top: 6px;
-            color: var(--primary-light);
-        }
-
-        .wallet-camp-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 22px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-        }
-
-        .wallet-camp-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary-light);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .wallet-breakdown {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            background: var(--surface-elevated);
-            padding: 12px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-        }
-
-        .wallet-breakdown div span {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .wallet-breakdown div strong {
-            font-size: 0.92rem;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Tabel */
-        .table-section {
-            margin-top: 40px;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        .data-table th,
-        .data-table td {
-            padding: 15px 18px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.92rem;
-            vertical-align: middle;
-        }
-
-        .data-table th {
-            background: var(--bg-alt);
-            font-weight: 700;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        .data-table tbody tr:hover {
-            background: var(--surface-elevated);
-        }
-
-        .data-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .date-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--surface-elevated);
-            border: 1px solid var(--border);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        .donor-cell {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            white-space: nowrap;
-        }
-
-        .donor-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.82rem;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .amount-badge {
-            display: inline-block;
-            background: var(--primary-soft);
-            color: var(--primary-light);
-            font-weight: 800;
-            padding: 5px 12px;
-            border-radius: 999px;
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .amount-badge.is-withdraw {
-            background: var(--accent-soft);
-            color: var(--accent);
-        }
-
-        .note-quote {
-            color: var(--text-muted);
-            font-style: italic;
-            font-size: 0.88rem;
-        }
-
-        .text-primary { color: var(--primary-light); }
-        .text-success { color: #0284c7; }
-
-        /* Modal */
-        .modal {
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 0;
-            background: var(--surface);
-            color: var(--text);
-            width: 92%;
-            max-width: 470px;
-            margin: auto;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .modal::backdrop {
-            background: rgba(7, 13, 25, 0.72);
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-content {
-            padding: 26px;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            gap: 12px;
-        }
-
-        .modal-header h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            line-height: 1.35;
-        }
-
-        /* Toast */
-        .toast-container {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 390px;
-        }
-
-        .toast {
-            background: var(--surface);
-            border: 1px solid var(--primary-light);
-            border-left: 4px solid var(--accent);
-            color: var(--text);
-            padding: 14px 16px;
-            border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-lg);
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            animation: toastIn 0.25s ease;
-        }
-
-        .toast i {
-            color: var(--primary-light);
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Footer */
-        footer {
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            padding: 32px 0;
-            margin-top: 48px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        footer p + p {
-            margin-top: 6px;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .hero-grid,
-            .auth-grid,
-            .account-stepper { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 2.05rem; }
-            .form-row { grid-template-columns: 1fr; }
-            .mobile-only { display: grid; }
-            .filter-bar select { width: 100%; }
-            .quick-amounts { grid-template-columns: repeat(2, 1fr); }
-            .wallet-breakdown { grid-template-columns: 1fr; }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 12px;
-                position: absolute;
-                top: 74px;
-                left: 0;
-                right: 0;
-                background: var(--surface);
-                padding: 20px;
-                border-bottom: 1px solid var(--border);
-                box-shadow: var(--shadow);
-            }
-
-            .nav-links.open { display: flex; }
-            .nav-links a { padding: 10px 4px; }
-            .btn-nav,
-            .nav-account-pill { justify-content: center; text-align: center; }
-
-            .toast-container {
-                left: 16px;
-                right: 16px;
-                bottom: 16px;
-                max-width: none;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
         <div class="container nav-container">
             <a href="#beranda" class="logo nav-trigger" data-page="beranda">
                 <span class="logo-icon">
-                    <img src="assets/ikon-jejakkebaikan.jpg.jpeg" alt="Logo JejakKebaikan">
+                    <img src="assets/ikon-jejakkebaikan.jpg.jpeg" alt="Logo JejakKebaikan" onerror="this.style.display='none'">
                 </span>
                 Jejak<span>Kebaikan</span>
             </a>
+
             <nav aria-label="Navigasi Utama">
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#beranda" class="nav-trigger active" data-page="beranda">Beranda</a></li>
-                    <li><a href="#kampanye" class="nav-trigger" data-page="kampanye">Jelajah Kampanye</a></li>
+                    <li><a href="#kampanye" class="nav-trigger" data-page="kampanye">Ruang Donasi & Aksi</a></li>
                     <li><a href="#transparansi" class="nav-trigger" data-page="transparansi">Buku Kas Terbuka</a></li>
-                    <li><a href="#buat-kampanye" class="btn-nav nav-trigger" data-page="buat-kampanye"><i class="fa-solid fa-plus"></i> Buka Galang Dana</a></li>
+                    <li>
+                        <a href="#buat-kampanye" class="btn-nav nav-trigger" data-page="buat-kampanye">
+                            <i class="fa-solid fa-plus"></i> Buka Galang Dana
+                        </a>
+                    </li>
                     <li>
                         <a href="#akun" class="nav-account-pill nav-trigger" data-page="akun" id="navAccountBtn">
-                            <i class="fa-solid fa-user-circle"></i> <span id="navAccountLabel">Masuk / Daftar</span>
+                            <i class="fa-solid fa-user-circle"></i>
+                            <span id="navAccountLabel">Masuk / Daftar</span>
                         </a>
                     </li>
                 </ul>
             </nav>
+
             <div class="nav-actions">
-                <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti Tema" aria-pressed="false"><i class="fa-solid fa-moon"></i></button>
-                <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i class="fa-solid fa-bars"></i></button>
+                <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti Tema" aria-pressed="false">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -1499,10 +61,15 @@
                         <h1>Niat Baik yang <span>Tumbuh Bersama</span> di Sekitar Kita</h1>
                         <p>Tidak perlu menunggu besar untuk mulai membantu. Di JejakKebaikan, setiap rupiah urunan warga tercatat rapi—mulai dari membuka galang dana, menyalurkan bantuan, hingga menarik dana ke rekening pelaksana secara terbuka.</p>
                         <div class="hero-buttons">
-                            <button type="button" class="btn btn-primary nav-trigger" data-page="kampanye"><i class="fa-solid fa-hand-holding-heart"></i> Ikut Menyumbang</button>
-                            <button type="button" class="btn btn-outline nav-trigger" data-page="akun"><i class="fa-solid fa-wallet"></i> Ruang Penggalang & Pencairan</button>
+                            <button type="button" class="btn btn-primary nav-trigger" data-page="kampanye">
+                                <i class="fa-solid fa-hand-holding-heart"></i> Ikut Menyumbang
+                            </button>
+                            <button type="button" class="btn btn-outline nav-trigger" data-page="akun">
+                                <i class="fa-solid fa-wallet"></i> Ruang Penggalang & Pencairan
+                            </button>
                         </div>
                     </div>
+
                     <div class="hero-stats-card">
                         <h3><i class="fa-solid fa-chart-pie"></i> Denyut Kas Komunitas</h3>
                         <div class="stat-item">
@@ -1534,17 +101,17 @@
                         <article class="step-card">
                             <div class="step-number">2</div>
                             <h3>Ceritakan Kebutuhan Nyata</h3>
-                            <p>Susun program bantuan yang jelas—mulai dari target dana hingga rencana belanja kebutuhan warga di lapangan.</p>
+                            <p>Susun program bantuan yang jelas—mulai dari target dana, gambar sampul, hingga rencana belanja kebutuhan warga.</p>
                         </article>
                         <article class="step-card">
                             <div class="step-number">3</div>
                             <h3>Patungan Kebaikan Warga</h3>
-                            <p>Siapa saja bisa ikut menyumbang sesuai kemampuan, dan setiap transaksi langsung masuk ke catatan kas terbuka.</p>
+                            <p>Siapa saja bisa ikut menyumbang, mendapatkan kode struk donasi, dan melihat dananya tercatat di buku kas.</p>
                         </article>
                         <article class="step-card">
                             <div class="step-number">4</div>
-                            <h3>Cairkan & Pertanggungjawabkan</h3>
-                            <p>Pemilik program mencairkan saldo siap tarik sambil menuliskan rincian penyaluran yang bisa dibaca semua orang.</p>
+                            <h3>Cairkan & Unggah Bukti</h3>
+                            <p>Pemilik program mencairkan saldo siap tarik lalu memperbarui laporan bukti penyaluran agar transparan.</p>
                         </article>
                     </div>
                 </div>
@@ -1554,23 +121,25 @@
                 <div class="container">
                     <div class="section-header">
                         <h2>Gerakan Mendesak Yang Butuh Uluran Tangan</h2>
-                        <a href="#kampanye" class="link-arrow nav-trigger" data-page="kampanye">Lihat Semua Program <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#kampanye" class="link-arrow nav-trigger" data-page="kampanye">
+                            Lihat Semua Program <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
                     <div class="campaign-grid" id="featuredCampaigns"></div>
                 </div>
             </section>
         </div>
 
-        <!-- HALAMAN 2: JELAJAH KAMPANYE -->
+        <!-- HALAMAN 2: RUANG DONASI & AKSI -->
         <div id="page-kampanye" class="page-view">
             <section class="section">
                 <div class="container">
                     <div class="page-header">
                         <h1>Temukan Program Yang Ingin Kamu Kuatkan</h1>
-                        <p>Saring berdasarkan bidang atau kata kunci untuk menemukan aksi warga yang paling dekat dengan kepedulianmu.</p>
+                        <p>Saring berdasarkan bidang, status progres, atau kata kunci untuk menemukan aksi warga yang paling dekat dengan kepedulianmu.</p>
                     </div>
 
-                    <div class="filter-bar" aria-label="Filter Kampanye">
+                    <div class="filter-bar" aria-label="Filter Ruang Donasi & Aksi">
                         <div class="search-box">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="searchInput" placeholder="Cari judul program, komunitas, atau kebutuhan...">
@@ -1581,7 +150,29 @@
                             <option value="Kesehatan">Kesehatan</option>
                             <option value="Lingkungan">Lingkungan</option>
                             <option value="Bencana Alam">Bencana Alam</option>
+                            <option value="Keagamaan & Rumah Ibadah">Keagamaan & Rumah Ibadah</option>
+                            <option value="Hewan & Satwa">Hewan & Satwa</option>
+                            <option value="Pemberdayaan UMKM">Pemberdayaan UMKM</option>
+                            <option value="Sosial & Kemanusiaan">Sosial & Kemanusiaan</option>
+                            <option value="Infrastruktur Warga">Infrastruktur Warga</option>
                         </select>
+                    </div>
+
+                    <div class="quick-filter-row">
+                        <div class="chip-group" id="quickStatusChips" role="group" aria-label="Filter Cepat Progres">
+                            <button type="button" class="filter-chip is-active" data-status="all">Semua Program</button>
+                            <button type="button" class="filter-chip" data-status="nearly">Hampir Tercapai (70%+)</button>
+                            <button type="button" class="filter-chip" data-status="urgent">Tenggat Terdekat</button>
+                        </div>
+                        <div class="sort-wrap">
+                            <label for="sortCampaignSelect"><i class="fa-solid fa-arrow-up-wide-short"></i> Urutkan:</label>
+                            <select id="sortCampaignSelect">
+                                <option value="default">Rekomendasi Utama</option>
+                                <option value="collected-desc">Dana Terkumpul Tertinggi</option>
+                                <option value="progress-desc">Persentase Tertinggi</option>
+                                <option value="deadline-asc">Tenggat Waktu Terdekat</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="campaign-grid" id="allCampaignsList"></div>
@@ -1595,7 +186,7 @@
                 <div class="container">
                     <div class="page-header">
                         <h1>Buku Kas Terbuka & Catatan Penyaluran</h1>
-                        <p>Kepercayaan tumbuh dari keterbukaan. Lihat rekap dana masuk, dana yang sudah ditarik pelaksana, serta sisa kas yang masih tersimpan.</p>
+                        <p>Kepercayaan tumbuh dari keterbukaan. Lihat rekap dana masuk, dana yang sudah ditarik pelaksana, grafik per bidang, bukti penyaluran, serta sisa kas yang masih tersimpan.</p>
                     </div>
 
                     <div class="summary-cards">
@@ -1617,21 +208,34 @@
                             <div class="summary-icon"><i class="fa-solid fa-piggy-bank"></i></div>
                             <div>
                                 <span class="stat-label">Saldo Kas Tersisa</span>
-                                <h2 id="transBalance" style="color: var(--accent);">Rp 0</h2>
+                                <h2 id="transBalance" class="text-accent">Rp 0</h2>
                             </div>
                         </article>
                     </div>
 
+                    <section class="chart-card" aria-label="Grafik Arus Kas per Bidang">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-column text-primary"></i> Perbandingan Dana Masuk vs. Dicairkan per Bidang</h3>
+                            <div class="chart-legend">
+                                <span><i class="legend-dot in"></i>Donasi Masuk</span>
+                                <span><i class="legend-dot out"></i>Sudah Dicairkan</span>
+                            </div>
+                        </div>
+                        <div class="chart-svg-wrap" id="categoryChartContainer"></div>
+                    </section>
+
                     <div class="table-section">
                         <div class="section-header">
                             <h2><i class="fa-solid fa-receipt"></i> Catatan Donasi Masuk</h2>
-                            <button id="resetDataBtn" type="button" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate-left"></i> Kembalikan Data Bawaan</button>
+                            <button id="resetDataBtn" type="button" class="btn btn-outline btn-sm">
+                                <i class="fa-solid fa-rotate-left"></i> Kembalikan Data Bawaan
+                            </button>
                         </div>
                         <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
                                     <tr>
-                                        <th>Tanggal</th>
+                                        <th>Tanggal & Kode</th>
                                         <th>Penyumbang</th>
                                         <th>Program Dituju</th>
                                         <th>Nominal</th>
@@ -1645,18 +249,18 @@
 
                     <div class="table-section">
                         <div class="section-header">
-                            <h2><i class="fa-solid fa-hand-holding-dollar"></i> Catatan Pencairan Dana</h2>
+                            <h2><i class="fa-solid fa-hand-holding-dollar"></i> Catatan Pencairan & Bukti Penyaluran</h2>
                         </div>
                         <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th>Tanggal Cair</th>
-                                        <th>Pelaksana</th>
-                                        <th>Program</th>
+                                        <th>Pelaksana & Program</th>
                                         <th>Rekening Penerima</th>
                                         <th>Nominal Cair</th>
-                                        <th>Rencana & Realisasi Pakai</th>
+                                        <th>Status & Bukti Penyaluran</th>
+                                        <th>Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="withdrawalTableBody"></tbody>
@@ -1694,6 +298,11 @@
                                     <option value="Kesehatan">Kesehatan</option>
                                     <option value="Lingkungan">Lingkungan</option>
                                     <option value="Bencana Alam">Bencana Alam</option>
+                                    <option value="Keagamaan & Rumah Ibadah">Keagamaan & Rumah Ibadah</option>
+                                    <option value="Hewan & Satwa">Hewan & Satwa</option>
+                                    <option value="Pemberdayaan UMKM">Pemberdayaan UMKM</option>
+                                    <option value="Sosial & Kemanusiaan">Sosial & Kemanusiaan</option>
+                                    <option value="Infrastruktur Warga">Infrastruktur Warga</option>
                                 </select>
                                 <small class="error-msg" id="errCategory"></small>
                             </div>
@@ -1705,10 +314,39 @@
                             </div>
                         </div>
 
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="campOrganizer"><i class="fa-solid fa-users-gear"></i> Nama Komunitas / Koordinator *</label>
+                                <input type="text" id="campOrganizer" placeholder="Contoh: Pemuda Peduli Lingkungan">
+                                <small class="error-msg" id="errOrganizer"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="campDaysLeft"><i class="fa-solid fa-calendar-day"></i> Durasi Penggalangan (Hari)</label>
+                                <input type="number" id="campDaysLeft" value="21" min="1" max="180">
+                            </div>
+                        </div>
+
                         <div class="form-group">
-                            <label for="campOrganizer"><i class="fa-solid fa-users-gear"></i> Nama Komunitas / Koordinator *</label>
-                            <input type="text" id="campOrganizer" placeholder="Contoh: Pemuda Peduli Lingkungan">
-                            <small class="error-msg" id="errOrganizer"></small>
+                            <label for="campCoverPreset"><i class="fa-solid fa-image"></i> Preset Gambar Sampul</label>
+                            <select id="campCoverPreset">
+                                <option value="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80">Ruang Belajar & Literasi</option>
+                                <option value="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80">Alam, Air & Lingkungan</option>
+                                <option value="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80">Gotong Royong & Logistik</option>
+                                <option value="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80">Layanan Kesehatan Warga</option>
+                                <option value="https://images.unsplash.com/photo-1564769662533-4f84a877da0f?auto=format&fit=crop&w=900&q=80">Rumah Ibadah & Kegiatan Keagamaan</option>
+                                <option value="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80">Perlindungan Hewan & Satwa</option>
+                                <option value="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=80">Pemberdayaan UMKM & Usaha Kecil</option>
+                                <option value="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80">Sosial & Kemanusiaan</option>
+                                <option value="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=80">Infrastruktur & Fasilitas Warga</option>
+                                <option value="custom">URL Gambar Sendiri...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customCoverGroup" style="display: none;">
+                            <label for="campCoverUrl"><i class="fa-solid fa-link"></i> URL Gambar Sampul Kustom</label>
+                            <input type="url" id="campCoverUrl" placeholder="https://contoh.com/gambar-program.jpg">
+                            <small class="error-msg" id="errCoverUrl"></small>
                         </div>
 
                         <div class="form-group">
@@ -1717,7 +355,9 @@
                             <small class="error-msg" id="errDesc"></small>
                         </div>
 
-                        <button type="submit" id="submitCampaignBtn" class="btn btn-primary btn-full"><i class="fa-solid fa-bullhorn"></i> Tayangkan Program</button>
+                        <button type="submit" id="submitCampaignBtn" class="btn btn-primary btn-full">
+                            <i class="fa-solid fa-bullhorn"></i> Tayangkan Program
+                        </button>
                     </form>
                 </div>
             </section>
@@ -1729,10 +369,9 @@
                 <div class="container">
                     <div class="page-header">
                         <h1>Akun Penggalang & Pencairan Dana</h1>
-                        <p>Masuk atau daftarkan akun beserta rekening tujuan agar kamu bisa mengelola kampanye dan mencairkan dana yang sudah terkumpul.</p>
+                        <p>Masuk atau daftarkan akun beserta rekening tujuan agar kamu bisa mengelola kampanye, memperbarui profil, dan mencairkan dana yang sudah terkumpul.</p>
                     </div>
 
-                    <!-- Kolom Indikator Alur Buat Akun -->
                     <div class="account-stepper" aria-label="Tahapan Akun & Pencairan">
                         <div class="stepper-col is-active" id="stepCol1">
                             <div class="stepper-badge">1</div>
@@ -1757,7 +396,6 @@
                         </div>
                     </div>
 
-                    <!-- Tampilan Belum Login -->
                     <div id="authSection" class="auth-grid">
                         <form id="loginForm" class="card-form" novalidate>
                             <div class="card-top-bar">
@@ -1781,12 +419,16 @@
                                 <div class="input-icon-wrap">
                                     <input type="password" id="loginPassword" class="has-leading has-trailing" placeholder="Minimal 6 karakter" value="123456">
                                     <i class="fa-solid fa-lock leading-icon"></i>
-                                    <button type="button" class="eye-btn" data-target="loginPassword" aria-label="Tampilkan kata sandi"><i class="fa-solid fa-eye"></i></button>
+                                    <button type="button" class="eye-btn" data-target="loginPassword" aria-label="Tampilkan kata sandi">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
                                 </div>
                                 <small class="error-msg" id="errLoginPass"></small>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Akun</button>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Akun
+                            </button>
                         </form>
 
                         <form id="registerForm" class="card-form is-accent-top" novalidate>
@@ -1795,16 +437,20 @@
                                     <h2><i class="fa-solid fa-user-plus text-primary"></i> Daftar Akun Penggalang</h2>
                                     <p class="stat-label">Isi data diri dan rekening tujuan pencairan dana.</p>
                                 </div>
-                                <button type="button" id="fillDemoRegBtn" class="btn btn-outline btn-sm"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi Contoh</button>
+                                <button type="button" id="fillDemoRegBtn" class="btn btn-outline btn-sm">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Isi Contoh
+                                </button>
                             </div>
 
                             <div class="live-payout-preview">
                                 <div>
                                     <small>Pratinjau Rekening Pencairan</small>
                                     <strong id="previewBankAccount">Pilih bank & isi nomor rekening</strong>
-                                    <span id="previewOwnerName" style="display:block; font-size:0.8rem; opacity:0.9;">Atas nama: -</span>
+                                    <span id="previewOwnerName" class="preview-owner">Atas nama: -</span>
                                 </div>
-                                <span class="live-payout-chip" id="previewBankChip"><i class="fa-solid fa-shield-halved"></i> Siap Verifikasi</span>
+                                <span class="live-payout-chip" id="previewBankChip">
+                                    <i class="fa-solid fa-shield-halved"></i> Siap Verifikasi
+                                </span>
                             </div>
 
                             <div class="form-row">
@@ -1840,7 +486,9 @@
                                     <div class="input-icon-wrap">
                                         <input type="password" id="regPassword" class="has-leading has-trailing" placeholder="Minimal 6 karakter">
                                         <i class="fa-solid fa-lock leading-icon"></i>
-                                        <button type="button" class="eye-btn" data-target="regPassword" aria-label="Tampilkan kata sandi"><i class="fa-solid fa-eye"></i></button>
+                                        <button type="button" class="eye-btn" data-target="regPassword" aria-label="Tampilkan kata sandi">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
                                     </div>
                                     <small class="error-msg" id="errRegPass"></small>
                                 </div>
@@ -1870,11 +518,12 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-user-check"></i> Buat Akun & Lanjutkan</button>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fa-solid fa-user-check"></i> Buat Akun & Lanjutkan
+                            </button>
                         </form>
                     </div>
 
-                    <!-- Tampilan Sudah Login (Dashboard Dompet & Tarik Dana) -->
                     <div id="dashboardSection" style="display: none;">
                         <div class="profile-header-card">
                             <div class="profile-info">
@@ -1882,16 +531,72 @@
                                 <div>
                                     <h2 id="profileName">Nama Pengguna</h2>
                                     <p class="stat-label" id="profileEmail">email@domain.com</p>
-                                    <span class="bank-badge" id="profileBank"><i class="fa-solid fa-building-columns"></i> Bank BRI - 000000</span>
+                                    <span class="bank-badge" id="profileBank">
+                                        <i class="fa-solid fa-building-columns"></i> Bank BRI - 000000
+                                    </span>
                                 </div>
                             </div>
-                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <button type="button" class="btn btn-primary btn-sm nav-trigger" data-page="buat-kampanye"><i class="fa-solid fa-plus"></i> Galang Dana Baru</button>
-                                <button type="button" id="logoutBtn" class="btn btn-outline btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+                            <div class="profile-actions">
+                                <button type="button" id="toggleEditProfileBtn" class="btn btn-outline btn-sm">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit Profil & Rekening
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm nav-trigger" data-page="buat-kampanye">
+                                    <i class="fa-solid fa-plus"></i> Galang Dana Baru
+                                </button>
+                                <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                                </button>
                             </div>
                         </div>
 
-                        <div class="summary-cards" style="margin-bottom: 32px;">
+                        <form id="editProfileForm" class="edit-profile-panel" style="display: none;" novalidate>
+                            <div class="card-top-bar edit-profile-bar">
+                                <div>
+                                    <h3><i class="fa-solid fa-user-pen text-primary"></i> Perbarui Profil & Rekening Tujuan</h3>
+                                    <p class="stat-label">Perubahan rekening akan langsung dipakai untuk pencairan dana berikutnya.</p>
+                                </div>
+                                <button type="button" id="cancelEditProfileBtn" class="btn btn-outline btn-sm">Batal</button>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editProfileName">Nama Lengkap / Komunitas *</label>
+                                    <input type="text" id="editProfileName">
+                                    <small class="error-msg" id="errEditName"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editProfilePhone">Nomor WhatsApp *</label>
+                                    <input type="tel" id="editProfilePhone">
+                                    <small class="error-msg" id="errEditPhone"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editProfileBank">Bank / E-Wallet Tujuan *</label>
+                                    <select id="editProfileBank">
+                                        <option value="Bank BRI">Bank BRI</option>
+                                        <option value="Bank BNI">Bank BNI</option>
+                                        <option value="Bank Mandiri">Bank Mandiri</option>
+                                        <option value="Bank BCA">Bank BCA</option>
+                                        <option value="DANA">DANA</option>
+                                        <option value="GoPay">GoPay</option>
+                                    </select>
+                                    <small class="error-msg" id="errEditBank"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editProfileAccountNum">Nomor Rekening / HP *</label>
+                                    <input type="text" id="editProfileAccountNum">
+                                    <small class="error-msg" id="errEditAccNum"></small>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Profil
+                            </button>
+                        </form>
+
+                        <div class="summary-cards dashboard-summary">
                             <article class="summary-card-item">
                                 <div class="summary-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
                                 <div>
@@ -1910,7 +615,7 @@
                                 <div class="summary-icon"><i class="fa-solid fa-wallet"></i></div>
                                 <div>
                                     <span class="stat-label">Saldo Siap Ditarik</span>
-                                    <h2 id="myAvailableBalance" style="color: var(--accent);">Rp 0</h2>
+                                    <h2 id="myAvailableBalance" class="text-accent">Rp 0</h2>
                                 </div>
                             </article>
                         </div>
@@ -1930,7 +635,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalCampaignTitle"><i class="fa-solid fa-hand-holding-heart"></i> Kirim Donasi</h3>
-                <button type="button" id="closeModal" class="icon-btn" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="closeModal" class="icon-btn" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <form id="donateForm" novalidate>
                 <input type="hidden" id="donateCampaignId">
@@ -1954,28 +661,97 @@
                     <label for="donorMessage"><i class="fa-solid fa-comment-dots"></i> Pesan atau Doa Penguat</label>
                     <textarea id="donorMessage" rows="2" placeholder="Semoga lekas pulih dan membawa manfaat luas..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-heart"></i> Salurkan Donasi Sekarang</button>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fa-solid fa-heart"></i> Salurkan Donasi Sekarang
+                </button>
             </form>
         </div>
     </dialog>
 
-    <!-- Modal Penarikan Dana (Withdraw) -->
+    <!-- Modal Struk Donasi -->
+    <dialog id="receiptModal" class="modal" aria-labelledby="receiptModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="receiptModalTitle"><i class="fa-solid fa-file-invoice text-primary"></i> Bukti Struk Donasi</h3>
+                <button type="button" id="closeReceiptModal" class="icon-btn" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="receipt-box" id="receiptBoxBody"></div>
+            <div class="receipt-actions">
+                <button type="button" id="copyReceiptBtn" class="btn btn-outline btn-sm">
+                    <i class="fa-regular fa-copy"></i> Salin Bukti
+                </button>
+                <button type="button" id="printReceiptBtn" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-print"></i> Cetak Struk
+                </button>
+            </div>
+            <button type="button" id="doneReceiptBtn" class="btn btn-primary btn-full">Selesai</button>
+        </div>
+    </dialog>
+
+    <!-- Modal Detail Kampanye -->
+    <dialog id="campaignDetailModal" class="modal modal-wide" aria-labelledby="detailModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="detailModalTitle"><i class="fa-solid fa-circle-info text-primary"></i> Detail & Riwayat Program</h3>
+                <button type="button" id="closeDetailModal" class="icon-btn" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="detailModalBody"></div>
+        </div>
+    </dialog>
+
+    <!-- Modal Update Bukti Penyaluran -->
+    <dialog id="proofModal" class="modal" aria-labelledby="proofModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="proofModalTitle"><i class="fa-solid fa-file-circle-check text-primary"></i> Laporan Bukti Penyaluran</h3>
+                <button type="button" id="closeProofModal" class="icon-btn" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="proofForm" novalidate>
+                <input type="hidden" id="proofWithdrawalIndex">
+                <div class="form-group">
+                    <label for="proofStatus"><i class="fa-solid fa-list-check"></i> Status Penyaluran</label>
+                    <select id="proofStatus">
+                        <option value="Menunggu Bukti">Menunggu Bukti</option>
+                        <option value="Tersalurkan">Tersalurkan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="proofNote"><i class="fa-solid fa-receipt"></i> Catatan / Keterangan Bukti Belanja *</label>
+                    <textarea id="proofNote" rows="3" placeholder="Contoh: Nota pembelian 180 buku & foto serah terima ke pengurus balai baca..."></textarea>
+                    <small class="error-msg" id="errProofNote"></small>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fa-solid fa-check"></i> Simpan Laporan Penyaluran
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Modal Penarikan Dana -->
     <dialog id="withdrawModal" class="modal" aria-labelledby="withdrawModalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="withdrawModalTitle"><i class="fa-solid fa-money-bill-transfer"></i> Tarik Dana Program</h3>
-                <button type="button" id="closeWithdrawModal" class="icon-btn" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="closeWithdrawModal" class="icon-btn" aria-label="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <form id="withdrawForm" novalidate>
                 <input type="hidden" id="withdrawCampaignId">
-                <div class="info-banner" style="margin-bottom: 16px; padding: 12px 14px;">
+                <div class="info-banner withdraw-summary-banner">
                     <div>
-                        <span class="stat-label" style="display: block;">Saldo Siap Tarik:</span>
-                        <strong id="withdrawAvailableLabel" class="text-primary" style="font-size: 1.1rem;">Rp 0</strong>
+                        <span class="stat-label block-label">Saldo Siap Tarik:</span>
+                        <strong id="withdrawAvailableLabel" class="text-primary withdraw-avail-value">Rp 0</strong>
                     </div>
-                    <div style="text-align: right;">
-                        <span class="stat-label" style="display: block;">Rekening Penerima:</span>
-                        <strong id="withdrawBankLabel" style="font-size: 0.85rem;">-</strong>
+                    <div class="withdraw-bank-info">
+                        <span class="stat-label block-label">Rekening Penerima:</span>
+                        <strong id="withdrawBankLabel" class="withdraw-bank-value">-</strong>
                     </div>
                 </div>
 
@@ -1991,7 +767,9 @@
                     <small class="error-msg" id="errWithdrawPurpose"></small>
                 </div>
 
-                <button type="submit" class="btn btn-accent btn-full"><i class="fa-solid fa-paper-plane"></i> Catat Pencairan Dana</button>
+                <button type="submit" class="btn btn-accent btn-full">
+                    <i class="fa-solid fa-paper-plane"></i> Catat Pencairan Dana
+                </button>
             </form>
         </div>
     </dialog>
@@ -2005,951 +783,6 @@
         </div>
     </footer>
 
-    <script>
-        const STORAGE_KEYS = {
-            campaigns: "jk_campaigns_v2",
-            transactions: "jk_transactions_v2",
-            withdrawals: "jk_withdrawals_v2",
-            users: "jk_users_v2",
-            currentUser: "jk_current_user_v2",
-            theme: "jk_theme"
-        };
-
-        const VALID_PAGES = ["beranda", "kampanye", "transparansi", "buat-kampanye", "akun"];
-
-        const CATEGORY_ICONS = {
-            "Pendidikan": "fa-book-open",
-            "Kesehatan": "fa-heart-pulse",
-            "Lingkungan": "fa-leaf",
-            "Bencana Alam": "fa-house-flood-water"
-        };
-
-        const defaultUsers = [
-            {
-                name: "M. Rizqi Mubaroq Rauf",
-                email: "rizqi@jejakkebaikan.id",
-                phone: "081244556677",
-                password: "123456",
-                bank: "Bank BRI",
-                accountNum: "002101008899123"
-            }
-        ];
-
-        const defaultCampaigns = [
-            {
-                id: 1,
-                title: "Pengadaan Buku & Pojok Baca Desa Tunas",
-                category: "Pendidikan",
-                organizer: "Komunitas Literasi Muda",
-                ownerEmail: "rizqi@jejakkebaikan.id",
-                target: 10000000,
-                collected: 7250000,
-                withdrawn: 4500000,
-                desc: "Menghadirkan 300 buku bacaan ramah anak dan rak kayu agar ruang belajar warga desa makin hidup.",
-                isCustom: false
-            },
-            {
-                id: 2,
-                title: "Bantuan Air Bersih & Filter Sumur Warga",
-                category: "Lingkungan",
-                organizer: "Relawan Hijau Bersama",
-                ownerEmail: "rizqi@jejakkebaikan.id",
-                target: 15000000,
-                collected: 11500000,
-                withdrawn: 8000000,
-                desc: "Memasang 3 unit penyaring air bersih untuk 120 keluarga yang sumber airnya mulai keruh saat kemarau.",
-                isCustom: false
-            },
-            {
-                id: 3,
-                title: "Dapur Umum & Logistik Korban Banjir Bandang",
-                category: "Bencana Alam",
-                organizer: "Posko Siaga Warga",
-                ownerEmail: "posko@jejakkebaikan.id",
-                target: 20000000,
-                collected: 14800000,
-                withdrawn: 10000000,
-                desc: "Menyiapkan makanan hangat harian, selimut, dan obat-obatan darurat bagi warga mengungsi.",
-                isCustom: false
-            }
-        ];
-
-        const defaultTransactions = [
-            { date: "05 Des 2026", donor: "Siti Nur Haliza", campaign: "Pengadaan Buku & Pojok Baca Desa Tunas", amount: 500000, note: "Semoga jadi jendela baca buat anak-anak." },
-            { date: "07 Des 2026", donor: "Hamba Allah", campaign: "Bantuan Air Bersih & Filter Sumur Warga", amount: 1250000, note: "Sehat selalu untuk teman-teman relawan." },
-            { date: "08 Des 2026", donor: "Noviani Resya", campaign: "Dapur Umum & Logistik Korban Banjir Bandang", amount: 750000, note: "Semoga lekas pulih dan diberi ketabahan." }
-        ];
-
-        const defaultWithdrawals = [
-            { date: "06 Des 2026", organizer: "Komunitas Literasi Muda", campaign: "Pengadaan Buku & Pojok Baca Desa Tunas", destination: "Bank BRI - 002101008899123", amount: 4500000, purpose: "Belanja 180 buku cerita anak dan 2 rak kayu tahap pertama." },
-            { date: "08 Des 2026", organizer: "Relawan Hijau Bersama", campaign: "Bantuan Air Bersih & Filter Sumur Warga", destination: "Bank BRI - 002101008899123", amount: 8000000, purpose: "Pembelian 2 tabung filtrasi air dan selang distribusi warga." }
-        ];
-
-        function cloneData(data) {
-            return JSON.parse(JSON.stringify(data));
-        }
-
-        function loadStorageArray(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) return cloneData(fallback);
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) && parsed.length > 0 ? parsed : cloneData(fallback);
-            } catch (_) {
-                return cloneData(fallback);
-            }
-        }
-
-        function loadCurrentUser() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEYS.currentUser);
-                return raw ? JSON.parse(raw) : null;
-            } catch (_) {
-                return null;
-            }
-        }
-
-        let users = loadStorageArray(STORAGE_KEYS.users, defaultUsers);
-        let currentUser = loadCurrentUser();
-        let campaigns = loadStorageArray(STORAGE_KEYS.campaigns, defaultCampaigns);
-        let transactions = loadStorageArray(STORAGE_KEYS.transactions, defaultTransactions);
-        let withdrawals = loadStorageArray(STORAGE_KEYS.withdrawals, defaultWithdrawals);
-
-        function saveData() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
-                localStorage.setItem(STORAGE_KEYS.campaigns, JSON.stringify(campaigns));
-                localStorage.setItem(STORAGE_KEYS.transactions, JSON.stringify(transactions));
-                localStorage.setItem(STORAGE_KEYS.withdrawals, JSON.stringify(withdrawals));
-                if (currentUser) {
-                    localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(currentUser));
-                } else {
-                    localStorage.removeItem(STORAGE_KEYS.currentUser);
-                }
-            } catch (_) {
-                showToast("Penyimpanan lokal penuh atau tidak tersedia.");
-            }
-        }
-
-        function formatRupiah(num) {
-            const safeNum = Number.isFinite(Number(num)) ? Number(num) : 0;
-            return "Rp " + safeNum.toLocaleString("id-ID");
-        }
-
-        function escapeHTML(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
-
-        function getInitials(name) {
-            const parts = String(name || "JK").trim().split(/\s+/);
-            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-            return (parts[0][0] + parts[1][0]).toUpperCase();
-        }
-
-        function getTodayFormatted() {
-            return new Date().toLocaleDateString("id-ID", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric"
-            });
-        }
-
-        function showToast(message) {
-            const container = document.getElementById("toastContainer");
-            if (!container) return;
-
-            const toast = document.createElement("div");
-            toast.className = "toast";
-            toast.setAttribute("role", "status");
-            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${escapeHTML(message)}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transform = "translateY(8px)";
-                toast.style.transition = "all 0.2s ease";
-                setTimeout(() => toast.remove(), 220);
-            }, 3500);
-        }
-
-        function switchPage(pageId, updateHash = true) {
-            const targetPage = VALID_PAGES.includes(pageId) ? pageId : "beranda";
-
-            document.querySelectorAll(".page-view").forEach(view => {
-                view.classList.toggle("active", view.id === "page-" + targetPage);
-            });
-
-            document.querySelectorAll(".nav-links .nav-trigger").forEach(link => {
-                link.classList.toggle("active", link.dataset.page === targetPage);
-            });
-
-            const navLinks = document.getElementById("navLinks");
-            const menuToggle = document.getElementById("menuToggle");
-            if (navLinks) navLinks.classList.remove("open");
-            if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
-
-            if (updateHash && window.location.hash !== "#" + targetPage) {
-                history.replaceState(null, "", "#" + targetPage);
-            }
-
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            refreshAllViews();
-        }
-
-        function initNavigation() {
-            document.querySelectorAll(".nav-trigger").forEach(el => {
-                el.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    const targetPage = el.dataset.page;
-                    if (targetPage) switchPage(targetPage);
-                });
-            });
-
-            window.addEventListener("hashchange", () => {
-                const hashPage = window.location.hash.replace(/^#/, "");
-                switchPage(hashPage, false);
-            });
-        }
-
-        function initUI() {
-            const themeToggle = document.getElementById("themeToggle");
-            const menuToggle = document.getElementById("menuToggle");
-            const navLinks = document.getElementById("navLinks");
-
-            const applyTheme = (isDark) => {
-                document.body.classList.toggle("dark-mode", isDark);
-                if (themeToggle) {
-                    themeToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-                    themeToggle.setAttribute("aria-pressed", String(isDark));
-                }
-            };
-
-            applyTheme(localStorage.getItem(STORAGE_KEYS.theme) === "dark");
-
-            if (themeToggle) {
-                themeToggle.addEventListener("click", () => {
-                    const nextDark = !document.body.classList.contains("dark-mode");
-                    try {
-                        localStorage.setItem(STORAGE_KEYS.theme, nextDark ? "dark" : "light");
-                    } catch (_) {}
-                    applyTheme(nextDark);
-                });
-            }
-
-            if (menuToggle && navLinks) {
-                menuToggle.addEventListener("click", () => {
-                    const isOpen = navLinks.classList.toggle("open");
-                    menuToggle.setAttribute("aria-expanded", String(isOpen));
-                });
-            }
-
-            document.querySelectorAll(".eye-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const input = document.getElementById(btn.dataset.target);
-                    if (!input) return;
-                    const isPass = input.type === "password";
-                    input.type = isPass ? "text" : "password";
-                    btn.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
-                });
-            });
-        }
-
-        function createCampaignCard(camp) {
-            const target = Math.max(1, Number(camp.target) || 1);
-            const collected = Math.max(0, Number(camp.collected) || 0);
-            const percent = Math.min(100, Math.round((collected / target) * 100));
-            const catIcon = CATEGORY_ICONS[camp.category] || "fa-hand-holding-heart";
-            const isOwner = currentUser && camp.ownerEmail === currentUser.email;
-
-            const article = document.createElement("article");
-            article.className = "campaign-card";
-            article.innerHTML = `
-                <div class="camp-banner" data-cat="${escapeHTML(camp.category)}">
-                    <span class="camp-cat"><i class="fa-solid ${catIcon}"></i> ${escapeHTML(camp.category)}</span>
-                    <span class="camp-verified"><i class="fa-solid fa-circle-check"></i> Terpantau</span>
-                </div>
-                <div class="camp-body">
-                    <div>
-                        <h3>${escapeHTML(camp.title)}</h3>
-                        <p class="camp-desc">${escapeHTML(camp.desc)}</p>
-                    </div>
-                    <div>
-                        <div class="camp-organizer-box">
-                            <i class="fa-solid fa-user-group"></i>
-                            <span>Digerakkan oleh: <strong>${escapeHTML(camp.organizer)}</strong></span>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-fill" style="width: ${percent}%"></div>
-                        </div>
-                        <div class="camp-funding-grid">
-                            <div>
-                                <span class="camp-funding-label">Terkumpul dari target ${formatRupiah(target)}</span>
-                                <span class="camp-funding-amount">${formatRupiah(collected)}</span>
-                            </div>
-                            <span class="camp-percent-pill">${percent}%</span>
-                        </div>
-                        <div class="card-actions">
-                            <button type="button" class="btn btn-primary btn-full donate-btn"><i class="fa-solid fa-hand-holding-heart"></i> Ikut Menyumbang</button>
-                            ${isOwner && camp.isCustom ? `<button type="button" class="btn btn-danger delete-camp-btn" title="Hapus Program" aria-label="Hapus Program"><i class="fa-solid fa-trash-can"></i></button>` : ""}
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            article.querySelector(".donate-btn")?.addEventListener("click", () => openDonateModal(camp.id));
-            article.querySelector(".delete-camp-btn")?.addEventListener("click", () => deleteCampaign(camp.id));
-
-            return article;
-        }
-
-        function renderHome() {
-            const featuredContainer = document.getElementById("featuredCampaigns");
-            if (!featuredContainer) return;
-
-            const totalDana = campaigns.reduce((sum, item) => sum + Number(item.collected || 0), 0);
-            const totalCair = campaigns.reduce((sum, item) => sum + Number(item.withdrawn || 0), 0);
-
-            document.getElementById("totalDanaHero").textContent = formatRupiah(totalDana);
-            document.getElementById("totalCairHero").textContent = formatRupiah(totalCair);
-            document.getElementById("totalKampanyeHero").textContent = `${campaigns.length} Program`;
-
-            featuredContainer.innerHTML = "";
-            campaigns.slice(0, 3).forEach(camp => featuredContainer.appendChild(createCampaignCard(camp)));
-        }
-
-        function updateCampaignList() {
-            const listContainer = document.getElementById("allCampaignsList");
-            const searchInput = document.getElementById("searchInput");
-            const categoryFilter = document.getElementById("categoryFilter");
-            if (!listContainer || !searchInput || !categoryFilter) return;
-
-            const keyword = searchInput.value.toLowerCase().trim();
-            const selectedCat = categoryFilter.value;
-
-            const filtered = campaigns.filter(c => {
-                const matchText =
-                    String(c.title || "").toLowerCase().includes(keyword) ||
-                    String(c.organizer || "").toLowerCase().includes(keyword) ||
-                    String(c.desc || "").toLowerCase().includes(keyword);
-                const matchCat = selectedCat === "Semua" || c.category === selectedCat;
-                return matchText && matchCat;
-            });
-
-            listContainer.innerHTML = "";
-            if (filtered.length === 0) {
-                listContainer.innerHTML = `<div class="empty-state"><p>Belum ada program yang pas dengan pencarian atau bidang tersebut. Coba kata kunci lain ya.</p></div>`;
-                return;
-            }
-            filtered.forEach(camp => listContainer.appendChild(createCampaignCard(camp)));
-        }
-
-        function initCampaignFilters() {
-            document.getElementById("searchInput")?.addEventListener("input", updateCampaignList);
-            document.getElementById("categoryFilter")?.addEventListener("change", updateCampaignList);
-        }
-
-        function deleteCampaign(id) {
-            if (confirm("Yakin ingin menghapus program ini dari daftar?")) {
-                campaigns = campaigns.filter(c => c.id !== id);
-                saveData();
-                refreshAllViews();
-                showToast("Program berhasil dihapus.");
-            }
-        }
-
-        /* Modal Donasi */
-        function openDonateModal(id) {
-            const modal = document.getElementById("donateModal");
-            const camp = campaigns.find(c => c.id === id);
-            if (!modal || !camp) return;
-
-            document.getElementById("donateCampaignId").value = camp.id;
-            document.getElementById("modalCampaignTitle").innerHTML = `<i class="fa-solid fa-hand-holding-heart"></i> Menyumbang: ${escapeHTML(camp.title)}`;
-            if (currentUser && !document.getElementById("donorName").value) {
-                document.getElementById("donorName").value = currentUser.name;
-            }
-            document.getElementById("errDonorName").textContent = "";
-            document.getElementById("errDonateAmount").textContent = "";
-
-            typeof modal.showModal === "function" ? modal.showModal() : modal.setAttribute("open", "");
-        }
-
-        function closeDialog(modal) {
-            if (!modal) return;
-            typeof modal.close === "function" ? modal.close() : modal.removeAttribute("open");
-        }
-
-        function initDonateModal() {
-            const modal = document.getElementById("donateModal");
-            const donateForm = document.getElementById("donateForm");
-            const amountInput = document.getElementById("donateAmount");
-            if (!modal || !donateForm) return;
-
-            document.getElementById("closeModal")?.addEventListener("click", () => closeDialog(modal));
-            modal.addEventListener("click", (e) => { if (e.target === modal) closeDialog(modal); });
-
-            document.querySelectorAll(".chip-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    if (amountInput) {
-                        amountInput.value = btn.dataset.amount;
-                        document.getElementById("errDonateAmount").textContent = "";
-                    }
-                });
-            });
-
-            donateForm.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const campId = Number(document.getElementById("donateCampaignId").value);
-                const donorName = document.getElementById("donorName").value.trim();
-                const amount = Number(document.getElementById("donateAmount").value);
-                const message = document.getElementById("donorMessage").value.trim() || "Semoga membawa manfaat bagi warga.";
-
-                let isValid = true;
-                document.getElementById("errDonorName").textContent = "";
-                document.getElementById("errDonateAmount").textContent = "";
-
-                if (donorName.length < 2) {
-                    document.getElementById("errDonorName").textContent = "Isi nama penyumbang minimal 2 huruf.";
-                    isValid = false;
-                }
-                if (!Number.isFinite(amount) || amount < 10000) {
-                    document.getElementById("errDonateAmount").textContent = "Nominal donasi minimal Rp 10.000.";
-                    isValid = false;
-                }
-                if (!isValid) return;
-
-                const targetCamp = campaigns.find(c => c.id === campId);
-                if (targetCamp) {
-                    targetCamp.collected = Number(targetCamp.collected || 0) + amount;
-                    transactions.unshift({
-                        date: getTodayFormatted(),
-                        donor: donorName,
-                        campaign: targetCamp.title,
-                        amount: amount,
-                        note: message
-                    });
-                    saveData();
-                    donateForm.reset();
-                    closeDialog(modal);
-                    refreshAllViews();
-                    showToast(`Terima kasih ${donorName}! Donasi ${formatRupiah(amount)} sudah tercatat.`);
-                }
-            });
-        }
-
-        /* Modal Penarikan Dana (Withdraw) */
-        function openWithdrawModal(campId) {
-            if (!currentUser) {
-                switchPage("akun");
-                return;
-            }
-            const modal = document.getElementById("withdrawModal");
-            const camp = campaigns.find(c => c.id === campId);
-            if (!modal || !camp) return;
-
-            const available = Math.max(0, Number(camp.collected || 0) - Number(camp.withdrawn || 0));
-            document.getElementById("withdrawCampaignId").value = camp.id;
-            document.getElementById("withdrawModalTitle").innerHTML = `<i class="fa-solid fa-money-bill-transfer"></i> Cairkan Dana: ${escapeHTML(camp.title)}`;
-            document.getElementById("withdrawAvailableLabel").textContent = formatRupiah(available);
-            document.getElementById("withdrawBankLabel").textContent = `${currentUser.bank} - ${currentUser.accountNum}`;
-            document.getElementById("withdrawAmount").value = available >= 50000 ? available : "";
-            document.getElementById("errWithdrawAmount").textContent = "";
-            document.getElementById("errWithdrawPurpose").textContent = "";
-
-            typeof modal.showModal === "function" ? modal.showModal() : modal.setAttribute("open", "");
-        }
-
-        function initWithdrawModal() {
-            const modal = document.getElementById("withdrawModal");
-            const form = document.getElementById("withdrawForm");
-            if (!modal || !form) return;
-
-            document.getElementById("closeWithdrawModal")?.addEventListener("click", () => closeDialog(modal));
-            modal.addEventListener("click", (e) => { if (e.target === modal) closeDialog(modal); });
-
-            form.addEventListener("submit", (e) => {
-                e.preventDefault();
-                if (!currentUser) return;
-
-                const campId = Number(document.getElementById("withdrawCampaignId").value);
-                const amount = Number(document.getElementById("withdrawAmount").value);
-                const purpose = document.getElementById("withdrawPurpose").value.trim();
-                const targetCamp = campaigns.find(c => c.id === campId);
-                if (!targetCamp) return;
-
-                const available = Math.max(0, Number(targetCamp.collected || 0) - Number(targetCamp.withdrawn || 0));
-
-                let valid = true;
-                document.getElementById("errWithdrawAmount").textContent = "";
-                document.getElementById("errWithdrawPurpose").textContent = "";
-
-                if (!Number.isFinite(amount) || amount < 50000) {
-                    document.getElementById("errWithdrawAmount").textContent = "Minimal pencairan dana adalah Rp 50.000.";
-                    valid = false;
-                } else if (amount > available) {
-                    document.getElementById("errWithdrawAmount").textContent = `Melebihi saldo siap tarik (${formatRupiah(available)}).`;
-                    valid = false;
-                }
-
-                if (purpose.length < 10) {
-                    document.getElementById("errWithdrawPurpose").textContent = "Jelaskan keperluan penyaluran minimal 10 karakter.";
-                    valid = false;
-                }
-
-                if (!valid) return;
-
-                targetCamp.withdrawn = Number(targetCamp.withdrawn || 0) + amount;
-                withdrawals.unshift({
-                    date: getTodayFormatted(),
-                    organizer: targetCamp.organizer,
-                    campaign: targetCamp.title,
-                    destination: `${currentUser.bank} - ${currentUser.accountNum}`,
-                    amount: amount,
-                    purpose: purpose
-                });
-
-                saveData();
-                form.reset();
-                closeDialog(modal);
-                refreshAllViews();
-                showToast(`Pencairan ${formatRupiah(amount)} ke ${currentUser.bank} berhasil dicatat!`);
-            });
-        }
-
-        /* Halaman Transparansi */
-        function renderTransparency() {
-            const tbody = document.getElementById("transactionTableBody");
-            const wbody = document.getElementById("withdrawalTableBody");
-            if (!tbody || !wbody) return;
-
-            const totalIn = campaigns.reduce((sum, c) => sum + Number(c.collected || 0), 0);
-            const totalOut = campaigns.reduce((sum, c) => sum + Number(c.withdrawn || 0), 0);
-            const balance = Math.max(0, totalIn - totalOut);
-
-            document.getElementById("transTotalIn").textContent = formatRupiah(totalIn);
-            document.getElementById("transTotalOut").textContent = formatRupiah(totalOut);
-            document.getElementById("transBalance").textContent = formatRupiah(balance);
-
-            tbody.innerHTML = "";
-            transactions.forEach(trx => {
-                const row = document.createElement("tr");
-                row.innerHTML = `
-                    <td><span class="date-pill"><i class="fa-regular fa-calendar"></i> ${escapeHTML(trx.date)}</span></td>
-                    <td>
-                        <div class="donor-cell">
-                            <span class="donor-avatar">${escapeHTML(getInitials(trx.donor))}</span>
-                            <strong>${escapeHTML(trx.donor)}</strong>
-                        </div>
-                    </td>
-                    <td>${escapeHTML(trx.campaign)}</td>
-                    <td><span class="amount-badge">${formatRupiah(trx.amount)}</span></td>
-                    <td><span class="note-quote">"${escapeHTML(trx.note)}"</span></td>
-                `;
-                tbody.appendChild(row);
-            });
-
-            wbody.innerHTML = "";
-            if (withdrawals.length === 0) {
-                wbody.innerHTML = `<tr><td colspan="6" class="stat-label">Belum ada catatan pencairan dana.</td></tr>`;
-                return;
-            }
-
-            withdrawals.forEach(wd => {
-                const row = document.createElement("tr");
-                row.innerHTML = `
-                    <td><span class="date-pill"><i class="fa-regular fa-calendar-check"></i> ${escapeHTML(wd.date)}</span></td>
-                    <td><strong>${escapeHTML(wd.organizer)}</strong></td>
-                    <td>${escapeHTML(wd.campaign)}</td>
-                    <td><span class="bank-badge" style="margin-top:0;"><i class="fa-solid fa-building-columns"></i> ${escapeHTML(wd.destination)}</span></td>
-                    <td><span class="amount-badge is-withdraw">${formatRupiah(wd.amount)}</span></td>
-                    <td>${escapeHTML(wd.purpose)}</td>
-                `;
-                wbody.appendChild(row);
-            });
-        }
-
-        function initResetButton() {
-            document.getElementById("resetDataBtn")?.addEventListener("click", () => {
-                if (confirm("Kembalikan seluruh catatan program, donasi, dan pencairan ke data bawaan?")) {
-                    campaigns = cloneData(defaultCampaigns);
-                    transactions = cloneData(defaultTransactions);
-                    withdrawals = cloneData(defaultWithdrawals);
-                    saveData();
-                    refreshAllViews();
-                    showToast("Data bawaan berhasil dipulihkan.");
-                }
-            });
-        }
-
-        /* Halaman Buka Galang Dana */
-        function renderCreateCampaignState() {
-            const notice = document.getElementById("campaignAuthNotice");
-            const submitBtn = document.getElementById("submitCampaignBtn");
-            const organizerInput = document.getElementById("campOrganizer");
-            if (!notice || !submitBtn) return;
-
-            if (currentUser) {
-                notice.innerHTML = `
-                    <span><i class="fa-solid fa-circle-check text-success"></i> Masuk sebagai <strong>${escapeHTML(currentUser.name)}</strong> (${escapeHTML(currentUser.bank)} - ${escapeHTML(currentUser.accountNum)})</span>
-                    <a href="#akun" class="link-arrow nav-trigger" data-page="akun">Ganti Akun</a>
-                `;
-                notice.querySelector(".nav-trigger")?.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    switchPage("akun");
-                });
-                submitBtn.disabled = false;
-                if (organizerInput && !organizerInput.value) {
-                    organizerInput.value = currentUser.name;
-                }
-            } else {
-                notice.innerHTML = `
-                    <span><i class="fa-solid fa-triangle-exclamation" style="color: var(--accent);"></i> <strong>Masuk atau daftar akun</strong> dulu agar programmu tercatat di akun dan dananya bisa dicairkan ke rekening tujuan.</span>
-                    <button type="button" class="btn btn-primary btn-sm" id="goToLoginFromCreate">Masuk / Daftar</button>
-                `;
-                document.getElementById("goToLoginFromCreate")?.addEventListener("click", () => switchPage("akun"));
-                submitBtn.disabled = true;
-            }
-        }
-
-        function initCreateCampaign() {
-            const form = document.getElementById("createCampaignForm");
-            if (!form) return;
-
-            form.addEventListener("submit", (e) => {
-                e.preventDefault();
-                if (!currentUser) {
-                    showToast("Silakan masuk atau daftar akun terlebih dahulu.");
-                    switchPage("akun");
-                    return;
-                }
-
-                const title = document.getElementById("campTitle").value.trim();
-                const category = document.getElementById("campCategory").value;
-                const target = Number(document.getElementById("campTarget").value);
-                const organizer = document.getElementById("campOrganizer").value.trim();
-                const desc = document.getElementById("campDesc").value.trim();
-
-                document.querySelectorAll("#createCampaignForm .error-msg").forEach(el => el.textContent = "");
-                let valid = true;
-
-                if (title.length < 8) {
-                    document.getElementById("errTitle").textContent = "Judul program minimal 8 karakter.";
-                    valid = false;
-                }
-                if (!category) {
-                    document.getElementById("errCategory").textContent = "Pilih salah satu bidang program.";
-                    valid = false;
-                }
-                if (!Number.isFinite(target) || target < 500000) {
-                    document.getElementById("errTarget").textContent = "Target dana minimal Rp 500.000.";
-                    valid = false;
-                }
-                if (organizer.length < 3) {
-                    document.getElementById("errOrganizer").textContent = "Nama komunitas atau koordinator wajib diisi.";
-                    valid = false;
-                }
-                if (desc.length < 20) {
-                    document.getElementById("errDesc").textContent = "Cerita dan rincian anggaran minimal 20 karakter.";
-                    valid = false;
-                }
-                if (!valid) return;
-
-                campaigns.unshift({
-                    id: Date.now(),
-                    title,
-                    category,
-                    organizer,
-                    ownerEmail: currentUser.email,
-                    target,
-                    collected: 0,
-                    withdrawn: 0,
-                    desc,
-                    isCustom: true
-                });
-
-                saveData();
-                form.reset();
-                switchPage("akun");
-                showToast("Program berhasil ditayangkan dan siap menghimpun kebaikan!");
-            });
-        }
-
-        /* Halaman Akun & Pencairan */
-        function updateLiveRegisterPreview() {
-            const nameVal = document.getElementById("regName")?.value.trim();
-            const bankVal = document.getElementById("regBank")?.value;
-            const accVal = document.getElementById("regAccountNum")?.value.trim();
-
-            const previewBankEl = document.getElementById("previewBankAccount");
-            const previewOwnerEl = document.getElementById("previewOwnerName");
-            const previewChipEl = document.getElementById("previewBankChip");
-
-            if (previewBankEl) {
-                if (bankVal && accVal) {
-                    previewBankEl.textContent = `${bankVal} • ${accVal}`;
-                } else if (bankVal) {
-                    previewBankEl.textContent = `${bankVal} • Masukkan no. rekening`;
-                } else if (accVal) {
-                    previewBankEl.textContent = `Tujuan • ${accVal}`;
-                } else {
-                    previewBankEl.textContent = "Pilih bank & isi nomor rekening";
-                }
-            }
-
-            if (previewOwnerEl) {
-                previewOwnerEl.textContent = `Atas nama: ${nameVal || "-"}`;
-            }
-
-            if (previewChipEl) {
-                const ready = Boolean(nameVal && bankVal && accVal);
-                previewChipEl.innerHTML = ready
-                    ? '<i class="fa-solid fa-circle-check"></i> Siap Didaftarkan'
-                    : '<i class="fa-solid fa-shield-halved"></i> Lengkapi Data';
-            }
-        }
-
-        function updateAccountStepper() {
-            const s1 = document.getElementById("stepCol1");
-            const s2 = document.getElementById("stepCol2");
-            const s3 = document.getElementById("stepCol3");
-            const st1 = document.getElementById("stepStatus1");
-            const st2 = document.getElementById("stepStatus2");
-            const st3 = document.getElementById("stepStatus3");
-            if (!s1 || !s2 || !s3) return;
-
-            [s1, s2, s3].forEach(el => el.classList.remove("is-active", "is-done"));
-
-            if (!currentUser) {
-                s1.classList.add("is-active");
-                s2.classList.add("is-active");
-                if (st1) st1.textContent = "Masuk atau daftar baru";
-                if (st2) st2.textContent = "Tautkan bank / e-wallet";
-                if (st3) st3.textContent = "Terbuka setelah masuk";
-            } else {
-                s1.classList.add("is-done");
-                s2.classList.add("is-done");
-                s3.classList.add("is-active");
-                if (st1) st1.textContent = currentUser.name;
-                if (st2) st2.textContent = `${currentUser.bank} (${currentUser.accountNum})`;
-                if (st3) st3.textContent = "Dompet aktif & siap tarik";
-            }
-        }
-
-        function initAccountForms() {
-            const loginForm = document.getElementById("loginForm");
-            const registerForm = document.getElementById("registerForm");
-            const logoutBtn = document.getElementById("logoutBtn");
-            const fillDemoBtn = document.getElementById("fillDemoRegBtn");
-
-            ["regName", "regBank", "regAccountNum"].forEach(id => {
-                document.getElementById(id)?.addEventListener("input", updateLiveRegisterPreview);
-                document.getElementById(id)?.addEventListener("change", updateLiveRegisterPreview);
-            });
-
-            fillDemoBtn?.addEventListener("click", () => {
-                const suffix = String(Math.floor(100 + Math.random() * 899));
-                document.getElementById("regName").value = "Siti Nur Haliza";
-                document.getElementById("regPhone").value = "081355667" + suffix;
-                document.getElementById("regEmail").value = `haliza${suffix}@jejakkebaikan.id`;
-                document.getElementById("regPassword").value = "123456";
-                document.getElementById("regBank").value = "Bank Mandiri";
-                document.getElementById("regAccountNum").value = "150009988" + suffix;
-                updateLiveRegisterPreview();
-                showToast("Contoh data akun baru sudah terisi otomatis.");
-            });
-
-            loginForm?.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-                const password = document.getElementById("loginPassword").value;
-
-                document.getElementById("errLoginEmail").textContent = "";
-                document.getElementById("errLoginPass").textContent = "";
-
-                const matchedUser = users.find(u => u.email.toLowerCase() === email && u.password === password);
-                if (!matchedUser) {
-                    document.getElementById("errLoginPass").textContent = "Email atau kata sandi belum sesuai.";
-                    return;
-                }
-
-                currentUser = matchedUser;
-                saveData();
-                refreshAllViews();
-                showToast(`Selamat datang kembali, ${currentUser.name}!`);
-            });
-
-            registerForm?.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const name = document.getElementById("regName").value.trim();
-                const phone = document.getElementById("regPhone").value.trim();
-                const email = document.getElementById("regEmail").value.trim().toLowerCase();
-                const password = document.getElementById("regPassword").value;
-                const bank = document.getElementById("regBank").value;
-                const accountNum = document.getElementById("regAccountNum").value.trim();
-
-                document.querySelectorAll("#registerForm .error-msg").forEach(el => el.textContent = "");
-                let valid = true;
-
-                if (name.length < 3) {
-                    document.getElementById("errRegName").textContent = "Nama minimal 3 huruf.";
-                    valid = false;
-                }
-                if (phone.length < 9) {
-                    document.getElementById("errRegPhone").textContent = "Nomor WhatsApp belum valid.";
-                    valid = false;
-                }
-                if (!email.includes("@")) {
-                    document.getElementById("errRegEmail").textContent = "Masukkan email yang valid.";
-                    valid = false;
-                } else if (users.some(u => u.email.toLowerCase() === email)) {
-                    document.getElementById("errRegEmail").textContent = "Email ini sudah terdaftar. Silakan masuk di kolom kiri.";
-                    valid = false;
-                }
-                if (password.length < 6) {
-                    document.getElementById("errRegPass").textContent = "Kata sandi minimal 6 karakter.";
-                    valid = false;
-                }
-                if (!bank) {
-                    document.getElementById("errRegBank").textContent = "Pilih bank atau e-wallet tujuan pencairan.";
-                    valid = false;
-                }
-                if (accountNum.length < 6) {
-                    document.getElementById("errRegAccNum").textContent = "Nomor rekening/HP minimal 6 digit.";
-                    valid = false;
-                }
-
-                if (!valid) return;
-
-                const newUser = { name, phone, email, password, bank, accountNum };
-                users.push(newUser);
-                currentUser = newUser;
-                saveData();
-                registerForm.reset();
-                updateLiveRegisterPreview();
-                refreshAllViews();
-                showToast("Akun berhasil dibuat! Kamu sudah bisa buka galang dana.");
-            });
-
-            logoutBtn?.addEventListener("click", () => {
-                currentUser = null;
-                saveData();
-                refreshAllViews();
-                showToast("Kamu telah keluar dari akun.");
-            });
-        }
-
-        function renderAccountDashboard() {
-            const navLabel = document.getElementById("navAccountLabel");
-            const authSection = document.getElementById("authSection");
-            const dashboardSection = document.getElementById("dashboardSection");
-            updateAccountStepper();
-            updateLiveRegisterPreview();
-
-            if (!authSection || !dashboardSection) return;
-
-            if (!currentUser) {
-                if (navLabel) navLabel.textContent = "Masuk / Daftar";
-                authSection.style.display = "grid";
-                dashboardSection.style.display = "none";
-                return;
-            }
-
-            if (navLabel) navLabel.textContent = currentUser.name.split(" ")[0];
-            authSection.style.display = "none";
-            dashboardSection.style.display = "block";
-
-            document.getElementById("profileAvatar").textContent = getInitials(currentUser.name);
-            document.getElementById("profileName").textContent = currentUser.name;
-            document.getElementById("profileEmail").textContent = `${currentUser.email} • ${currentUser.phone}`;
-            document.getElementById("profileBank").innerHTML = `<i class="fa-solid fa-building-columns"></i> ${escapeHTML(currentUser.bank)} - ${escapeHTML(currentUser.accountNum)}`;
-
-            const myCamps = campaigns.filter(c => c.ownerEmail === currentUser.email);
-            const totalCollected = myCamps.reduce((s, c) => s + Number(c.collected || 0), 0);
-            const totalWithdrawn = myCamps.reduce((s, c) => s + Number(c.withdrawn || 0), 0);
-            const availableBalance = Math.max(0, totalCollected - totalWithdrawn);
-
-            document.getElementById("myTotalCollected").textContent = formatRupiah(totalCollected);
-            document.getElementById("myTotalWithdrawn").textContent = formatRupiah(totalWithdrawn);
-            document.getElementById("myAvailableBalance").textContent = formatRupiah(availableBalance);
-
-            const myListEl = document.getElementById("myCampaignsList");
-            myListEl.innerHTML = "";
-
-            if (myCamps.length === 0) {
-                myListEl.innerHTML = `
-                    <div class="empty-state">
-                        <p style="margin-bottom: 14px;">Belum ada program galang dana yang terdaftar di akun ini.</p>
-                        <button type="button" class="btn btn-primary btn-sm" id="emptyCreateCampBtn"><i class="fa-solid fa-plus"></i> Buat Program Pertama</button>
-                    </div>
-                `;
-                document.getElementById("emptyCreateCampBtn")?.addEventListener("click", () => switchPage("buat-kampanye"));
-                return;
-            }
-
-            myCamps.forEach(camp => {
-                const collected = Number(camp.collected || 0);
-                const withdrawn = Number(camp.withdrawn || 0);
-                const avail = Math.max(0, collected - withdrawn);
-
-                const card = document.createElement("article");
-                card.className = "wallet-camp-card";
-                card.innerHTML = `
-                    <div>
-                        <span class="camp-cat" style="margin-bottom: 10px;">${escapeHTML(camp.category)}</span>
-                        <h3 style="font-size: 1.12rem; margin-bottom: 6px;">${escapeHTML(camp.title)}</h3>
-                        <p class="stat-label">${escapeHTML(camp.desc)}</p>
-                    </div>
-                    <div>
-                        <div class="wallet-breakdown" style="margin-bottom: 14px;">
-                            <div>
-                                <span>Terkumpul</span>
-                                <strong>${formatRupiah(collected)}</strong>
-                            </div>
-                            <div>
-                                <span>Sudah Cair</span>
-                                <strong class="text-success">${formatRupiah(withdrawn)}</strong>
-                            </div>
-                            <div>
-                                <span>Siap Tarik</span>
-                                <strong class="text-primary">${formatRupiah(avail)}</strong>
-                            </div>
-                        </div>
-                        <button type="button" class="btn btn-accent btn-full withdraw-btn" ${avail < 50000 ? "disabled" : ""}>
-                            <i class="fa-solid fa-money-bill-transfer"></i> ${avail < 50000 ? "Saldo Minimal Tarik Rp 50.000" : "Cairkan ke " + escapeHTML(currentUser.bank)}
-                        </button>
-                    </div>
-                `;
-                card.querySelector(".withdraw-btn")?.addEventListener("click", () => openWithdrawModal(camp.id));
-                myListEl.appendChild(card);
-            });
-        }
-
-        function refreshAllViews() {
-            renderHome();
-            updateCampaignList();
-            renderTransparency();
-            renderCreateCampaignState();
-            renderAccountDashboard();
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            initUI();
-            initNavigation();
-            initCampaignFilters();
-            initDonateModal();
-            initWithdrawModal();
-            initResetButton();
-            initCreateCampaign();
-            initAccountForms();
-
-            const initialPage = window.location.hash.replace(/^#/, "");
-            switchPage(VALID_PAGES.includes(initialPage) ? initialPage : "beranda", false);
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
