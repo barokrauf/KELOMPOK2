@@ -1,13 +1,25 @@
+/* =====================================================
+   1. VARIABEL TEMA GLOBAL (:root) - LIGHT MODE
+   Menyimpan font, warna, radius, bayangan, dan transisi
+   agar mudah diubah dari satu tempat.
+   ===================================================== */
 :root {
+    /* Font utama untuk judul besar dan teks isi */
     --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Palet warna utama (hijau zamrud) */
     --primary: #059669;
     --primary-light: #10b981;
     --primary-dark: #047857;
     --primary-soft: rgba(16, 185, 129, 0.14);
+
+    /* Palet warna aksen (oranye hangat) */
     --accent: #f97316;
     --accent-dark: #ea580c;
     --accent-soft: rgba(249, 115, 22, 0.14);
+
+    /* Warna latar, permukaan kartu, teks, dan garis tepi */
     --bg: #f3f8f6;
     --bg-alt: #e6f1ec;
     --surface: #ffffff;
@@ -15,9 +27,13 @@
     --text: #0f172a;
     --text-muted: #475569;
     --border: #cbd5e1;
+
+    /* Warna status (error & sukses) */
     --danger: #dc2626;
     --danger-hover: #b91c1c;
     --success: #059669;
+
+    /* Ukuran sudut membulat, bayangan, dan kecepatan animasi transisi */
     --radius: 18px;
     --radius-sm: 11px;
     --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
@@ -25,6 +41,10 @@
     --transition: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* =====================================================
+   2. OVERRIDE VARIABEL - DARK MODE
+   Aktif otomatis saat JS menambahkan class .dark-mode ke <body>
+   ===================================================== */
 body.dark-mode {
     --bg: #070d19;
     --bg-alt: #0f172a;
@@ -39,18 +59,25 @@ body.dark-mode {
     --shadow-lg: 0 24px 42px rgba(0, 0, 0, 0.68);
 }
 
+/* =====================================================
+   3. RESET & ATURAN DASAR GLOBAL
+   Menyeragamkan jarak bawaan browser agar layout konsisten
+   ===================================================== */
 *,
 *::before,
 *::after {
+    /* Padding & border ikut dihitung dalam lebar/tinggi elemen */
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* Animasi gulir halus saat berpindah ke anchor/atas halaman */
 html {
     scroll-behavior: smooth;
 }
 
+/* Gaya dasar tubuh halaman menggunakan flex kolom agar footer selalu di bawah */
 body {
     font-family: var(--font-body);
     background-color: var(--bg);
@@ -62,6 +89,7 @@ body {
     transition: background-color var(--transition), color var(--transition);
 }
 
+/* Terapkan font display pada judul-judul utama */
 h1,
 h2,
 .page-header h1,
@@ -70,30 +98,39 @@ h2,
     font-family: var(--font-display);
 }
 
+/* Mengisi sisa ruang vertikal agar footer terdorong ke bawah layar */
 main {
     flex: 1;
 }
 
+/* Garis fokus yang jelas saat pengguna bernavigasi memakai keyboard (aksesibilitas) */
 :focus-visible {
     outline: 2px solid var(--primary-light);
     outline-offset: 2px;
 }
 
+/* Wadah pembatas lebar konten agar tetap rapi di layar besar */
 .container {
     width: 92%;
     max-width: 1160px;
     margin: 0 auto;
 }
 
+/* =====================================================
+   4. SISTEM PERPINDAHAN HALAMAN (SPA)
+   Menyembunyikan semua halaman kecuali yang memiliki class .active
+   ===================================================== */
 .page-view {
     display: none;
 }
 
+/* Halaman aktif muncul dengan animasi naik tipis (fadeUp) */
 .page-view.active {
     display: block;
     animation: fadeUp 0.28s ease;
 }
 
+/* Keyframes animasi masuk dari bawah sambil memudar masuk */
 @keyframes fadeUp {
     from {
         opacity: 0;
@@ -105,16 +142,20 @@ main {
     }
 }
 
-/* Navbar */
+/* =====================================================
+   5. NAVBAR (BILAH NAVIGASI ATAS)
+   ===================================================== */
 .navbar {
     background-color: var(--surface);
     border-bottom: 1px solid var(--border);
+    /* Navbar menempel di bagian atas saat halaman digulir */
     position: sticky;
     top: 0;
     z-index: 100;
     backdrop-filter: blur(12px);
 }
 
+/* Tata letak horizontal logo, menu, dan tombol aksi di navbar */
 .nav-container {
     display: flex;
     justify-content: space-between;
@@ -123,6 +164,7 @@ main {
     gap: 16px;
 }
 
+/* Gaya teks dan penataan logo situs */
 .logo {
     font-family: var(--font-display);
     font-size: 1.38rem;
@@ -136,6 +178,7 @@ main {
     flex-shrink: 0;
 }
 
+/* Lingkaran bingkai ikon gambar logo */
 .logo-icon {
     width: 40px;
     height: 40px;
@@ -156,10 +199,12 @@ main {
     display: block;
 }
 
+/* Highlight warna hijau pada kata "Kebaikan" */
 .logo span {
     color: var(--primary-light);
 }
 
+/* Daftar link navigasi horizontal */
 .nav-links {
     display: flex;
     list-style: none;
@@ -178,12 +223,14 @@ main {
     white-space: nowrap;
 }
 
+/* Indikator warna dan garis bawah saat link disentuh atau sedang aktif */
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--primary-light);
     border-bottom-color: var(--primary-light);
 }
 
+/* Gaya tombol khusus untuk menu "Buka Galang Dana" */
 .btn-nav {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #ffffff !important;
@@ -198,6 +245,7 @@ main {
     box-shadow: 0 6px 16px rgba(16, 185, 129, 0.38);
 }
 
+/* Tombol akun berbentuk pil (rounded-full) di navbar */
 .nav-account-pill {
     display: inline-flex;
     align-items: center;
@@ -215,12 +263,14 @@ main {
     background: var(--primary-soft);
 }
 
+/* Wadah tombol ganti tema & tombol menu mobile */
 .nav-actions {
     display: flex;
     gap: 10px;
     flex-shrink: 0;
 }
 
+/* Gaya tombol kotak kecil berisi ikon (tema, tutup modal, menu) */
 .icon-btn {
     background: var(--bg-alt);
     border: 1px solid var(--border);
@@ -241,18 +291,23 @@ main {
     background: var(--primary-soft);
 }
 
+/* Disembunyikan di desktop, ditampilkan lewat media query di mobile */
 .mobile-only {
     display: none;
 }
 
-/* Hero Section */
+/* =====================================================
+   6. HERO SECTION (BAGIAN PEMBUKA BERANDA)
+   ===================================================== */
 .hero {
     padding: 64px 0;
+    /* Latar gradasi melingkar lembut hijau & oranye */
     background:
         radial-gradient(circle at 82% 22%, rgba(16, 185, 129, 0.16), transparent 46%),
         radial-gradient(circle at 16% 80%, rgba(249, 115, 22, 0.13), transparent 42%);
 }
 
+/* Grid 2 kolom tidak simetris: konten kiri lebih lebar dari kartu statistik kanan */
 .hero-grid {
     display: grid;
     grid-template-columns: 1.35fr 0.95fr;
@@ -260,6 +315,7 @@ main {
     align-items: center;
 }
 
+/* Lencana kecil di atas judul hero */
 .badge {
     display: inline-flex;
     align-items: center;
@@ -282,6 +338,7 @@ main {
     margin-bottom: 18px;
 }
 
+/* Teks gradasi pada frasa "Tumbuh Bersama" */
 .hero-content h1 span {
     background: linear-gradient(135deg, var(--primary-light), var(--accent));
     -webkit-background-clip: text;
@@ -302,6 +359,7 @@ main {
     flex-wrap: wrap;
 }
 
+/* Kartu ringkasan statistik di sisi kanan hero */
 .hero-stats-card {
     background: var(--surface);
     padding: 28px;
@@ -312,6 +370,7 @@ main {
     overflow: hidden;
 }
 
+/* Garis warna gradasi tipis di tepi atas kartu statistik */
 .hero-stats-card::before {
     content: "";
     position: absolute;
@@ -337,6 +396,7 @@ main {
     color: var(--accent);
 }
 
+/* Setiap baris angka statistik di dalam kartu hero */
 .stat-item {
     display: flex;
     justify-content: space-between;
@@ -359,6 +419,7 @@ main {
     font-weight: 500;
 }
 
+/* tabular-nums membuat lebar setiap digit angka seragam saat animasi counter berjalan */
 .stat-value {
     color: var(--primary-light);
     font-size: 1.15rem;
@@ -367,7 +428,9 @@ main {
     font-variant-numeric: tabular-nums;
 }
 
-/* Buttons */
+/* =====================================================
+   7. SISTEM TOMBOL (BUTTONS)
+   ===================================================== */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -384,16 +447,19 @@ main {
     transition: all var(--transition);
 }
 
+/* Efek membal sedikit saat tombol ditekan */
 .btn:active {
     transform: scale(0.98);
 }
 
+/* Tampilan tombol saat dinonaktifkan (disabled) */
 .btn:disabled {
     opacity: 0.55;
     cursor: not-allowed;
     transform: none;
 }
 
+/* Tombol utama hijau */
 .btn-primary {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #ffffff;
@@ -405,6 +471,7 @@ main {
     box-shadow: 0 8px 20px rgba(16, 185, 129, 0.40);
 }
 
+/* Tombol aksen oranye (untuk aksi pencairan dana) */
 .btn-accent {
     background: linear-gradient(135deg, var(--accent-dark), var(--accent));
     color: #ffffff;
@@ -416,6 +483,7 @@ main {
     box-shadow: 0 8px 20px rgba(249, 115, 22, 0.40);
 }
 
+/* Tombol sekunder dengan garis tepi */
 .btn-outline {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -428,6 +496,7 @@ main {
     background: var(--primary-soft);
 }
 
+/* Tombol merah untuk hapus program */
 .btn-danger {
     background: var(--danger);
     color: #ffffff;
@@ -439,6 +508,7 @@ main {
     background: var(--danger-hover);
 }
 
+/* Modifier ukuran tombol kecil dan tombol lebar penuh */
 .btn-sm {
     padding: 8px 14px;
     font-size: 0.85rem;
@@ -448,11 +518,14 @@ main {
     width: 100%;
 }
 
-/* Sections & Grids */
+/* =====================================================
+   8. BAGIAN SECTION & GRID UMUM
+   ===================================================== */
 .section {
     padding: 62px 0;
 }
 
+/* Latar alternatif untuk membedakan antar section secara visual */
 .bg-alt {
     background-color: var(--bg-alt);
 }
@@ -473,6 +546,7 @@ main {
     letter-spacing: -0.02em;
 }
 
+/* Header section: judul di kiri, tombol/link aksi di kanan */
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -502,6 +576,7 @@ main {
     gap: 10px;
 }
 
+/* Grid otomatis responsif untuk daftar kampanye dan kartu ringkasan */
 .campaign-grid,
 .summary-cards {
     display: grid;
@@ -509,7 +584,9 @@ main {
     gap: 24px;
 }
 
-/* Alur Langkah */
+/* =====================================================
+   9. ALUR 4 LANGKAH DI BERANDA
+   ===================================================== */
 .steps-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -530,6 +607,7 @@ main {
     border-color: var(--primary-light);
 }
 
+/* Lingkaran nomor langkah (1, 2, 3, 4) */
 .step-number {
     width: 34px;
     height: 34px;
@@ -543,6 +621,7 @@ main {
     margin-bottom: 12px;
 }
 
+/* Nomor genap (2 & 4) diberi warna gradasi oranye sebagai variasi visual */
 .step-card:nth-child(even) .step-number {
     background: linear-gradient(135deg, var(--accent-dark), var(--accent));
 }
@@ -557,7 +636,9 @@ main {
     color: var(--text-muted);
 }
 
-/* Kartu Kampanye & Sampul */
+/* =====================================================
+   10. KARTU KAMPANYE & SAMPUL GAMBAR
+   ===================================================== */
 .campaign-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -570,12 +651,14 @@ main {
     transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
+/* Efek terangkat & bayangan tegas saat kursor diarahkan ke kartu */
 .campaign-card:hover {
     transform: translateY(-6px);
     border-color: var(--primary-light);
     box-shadow: var(--shadow-lg);
 }
 
+/* Area sampul gambar di bagian atas kartu */
 .camp-cover-wrap {
     position: relative;
     height: 156px;
@@ -584,6 +667,7 @@ main {
     background: linear-gradient(135deg, rgba(5, 150, 105, 0.16), rgba(249, 115, 22, 0.10));
 }
 
+/* Warna gradasi cadangan (fallback) berbeda sesuai kategori kampanye */
 .camp-cover-wrap[data-cat="Pendidikan"] {
     background: linear-gradient(135deg, rgba(2, 132, 199, 0.20), rgba(16, 185, 129, 0.10));
 }
@@ -620,6 +704,7 @@ main {
     background: linear-gradient(135deg, rgba(71, 85, 105, 0.24), rgba(14, 165, 233, 0.12));
 }
 
+/* Gambar sampul memenuhi area tanpa terdistorsi */
 .camp-cover-img {
     width: 100%;
     height: 100%;
@@ -628,10 +713,12 @@ main {
     transition: transform 0.35s ease;
 }
 
+/* Efek zoom halus pada gambar saat kartu di-hover */
 .campaign-card:hover .camp-cover-img {
     transform: scale(1.04);
 }
 
+/* Ikon cadangan yang muncul hanya jika gambar sampul gagal dimuat (.is-broken) */
 .camp-cover-fallback {
     width: 100%;
     height: 100%;
@@ -651,6 +738,7 @@ main {
     display: flex;
 }
 
+/* Lapisan overlay transparan di atas gambar sampul untuk badge kategori & verifikasi */
 .camp-cover-overlay {
     position: absolute;
     inset: 0;
@@ -662,6 +750,7 @@ main {
     pointer-events: none;
 }
 
+/* Badge kategori bidang */
 .camp-cat {
     background: var(--surface);
     color: var(--primary-light);
@@ -676,6 +765,7 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
+/* Badge status terpantau di sudut kanan atas sampul */
 .camp-verified {
     background: rgba(255, 255, 255, 0.92);
     color: var(--success);
@@ -688,6 +778,7 @@ main {
     gap: 5px;
 }
 
+/* Isi teks kartu kampanye */
 .camp-body {
     padding: 20px 22px 22px;
     flex: 1;
@@ -709,6 +800,7 @@ main {
     margin-bottom: 14px;
 }
 
+/* Baris informasi jumlah donatur dan sisa hari */
 .camp-meta-row {
     display: flex;
     justify-content: space-between;
@@ -730,12 +822,14 @@ main {
     font-weight: 600;
 }
 
+/* Penanda warna oranye jika tenggat kampanye sudah dekat (<= 7 hari) */
 .camp-meta-pill.is-urgent {
     background: var(--accent-soft);
     border-color: rgba(249, 115, 22, 0.35);
     color: var(--accent);
 }
 
+/* Kotak informasi nama koordinator / penggalang dana */
 .camp-organizer-box {
     display: flex;
     align-items: center;
@@ -773,6 +867,7 @@ main {
     border-radius: 999px;
 }
 
+/* Rel dan isi batang progres pendanaan */
 .progress-bar {
     width: 100%;
     height: 10px;
@@ -789,6 +884,7 @@ main {
     transition: width 0.45s ease;
 }
 
+/* Baris angka nominal terkumpul dan persentase */
 .camp-funding-grid {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -819,6 +915,7 @@ main {
     border-radius: 8px;
 }
 
+/* Deretan tombol aksi di bagian bawah kartu kampanye */
 .card-actions {
     display: flex;
     gap: 8px;
@@ -829,7 +926,9 @@ main {
     flex: 1 1 150px;
 }
 
-/* Filter Cepat & Sort */
+/* =====================================================
+   11. HEADER HALAMAN, FILTER PENCARIAN & PENGURUTAN
+   ===================================================== */
 .page-header {
     margin-bottom: 28px;
 }
@@ -846,6 +945,7 @@ main {
     max-width: 720px;
 }
 
+/* Kotak bar filter pencarian & dropdown kategori */
 .filter-bar {
     display: flex;
     gap: 16px;
@@ -864,6 +964,7 @@ main {
     position: relative;
 }
 
+/* Ikon kaca pembesar diletakkan di dalam sisi kiri input pencarian */
 .search-box > i {
     position: absolute;
     left: 15px;
@@ -873,6 +974,7 @@ main {
     pointer-events: none;
 }
 
+/* Baris chip filter status cepat & dropdown pengurutan */
 .quick-filter-row {
     display: flex;
     justify-content: space-between;
@@ -906,6 +1008,7 @@ main {
     color: var(--primary-light);
 }
 
+/* Chip filter yang sedang terpilih */
 .filter-chip.is-active {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #ffffff;
@@ -933,7 +1036,9 @@ main {
     font-weight: 600;
 }
 
-/* Ringkasan & Grafik Transparansi */
+/* =====================================================
+   12. KARTU RINGKASAN & GRAFIK BUKU KAS TERBUKA
+   ===================================================== */
 .summary-card-item {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -952,6 +1057,7 @@ main {
     box-shadow: var(--shadow-lg);
 }
 
+/* Variasi warna aksen garis kiri untuk kartu pencairan (biru) dan saldo sisa (oranye) */
 .summary-card-item.is-success {
     border-left-color: #0284c7;
 }
@@ -990,6 +1096,7 @@ main {
     font-variant-numeric: tabular-nums;
 }
 
+/* Kartu pembungkus grafik SVG arus kas per bidang */
 .chart-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1041,6 +1148,7 @@ main {
     background: var(--accent);
 }
 
+/* Izinkan scroll horizontal di layar kecil agar batang grafik tetap terbaca */
 .chart-svg-wrap {
     width: 100%;
     overflow-x: auto;
@@ -1053,11 +1161,14 @@ main {
     display: block;
 }
 
-/* Form & Input */
+/* =====================================================
+   13. FORMULIR & KOLOM INPUT
+   ===================================================== */
 .input-icon-wrap {
     position: relative;
 }
 
+/* Ikon di dalam sisi kiri input */
 .input-icon-wrap > i.leading-icon {
     position: absolute;
     left: 14px;
@@ -1068,10 +1179,12 @@ main {
     transition: color var(--transition);
 }
 
+/* Ubah warna ikon menjadi hijau saat input sedang difokuskan */
 .input-icon-wrap:focus-within > i.leading-icon {
     color: var(--primary-light);
 }
 
+/* Memberi ruang ekstra agar teks tidak menabrak ikon kiri/kanan */
 .input-icon-wrap input.has-leading {
     padding-left: 40px;
 }
@@ -1080,6 +1193,7 @@ main {
     padding-right: 42px;
 }
 
+/* Tombol ikon mata untuk tampilkan/sembunyikan kata sandi */
 .eye-btn {
     position: absolute;
     right: 8px;
@@ -1101,6 +1215,7 @@ main {
     background: var(--primary-soft);
 }
 
+/* Gaya seragam untuk semua input teks, angka, select, dan textarea */
 .search-box input,
 .filter-bar select,
 .form-group input,
@@ -1117,6 +1232,7 @@ main {
     transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
+/* Efek sorotan hijau lembut saat field aktif diketik */
 .search-box input:focus,
 .filter-bar select:focus,
 .form-group input:focus,
@@ -1142,6 +1258,7 @@ main {
     max-width: 720px;
 }
 
+/* Kartu pembungkus form (buat kampanye, login, registrasi) */
 .card-form {
     background: var(--surface);
     padding: 30px;
@@ -1157,6 +1274,7 @@ main {
     border-color: rgba(16, 185, 129, 0.55);
 }
 
+/* Garis aksen dekoratif di bagian atas kartu form */
 .card-form::before {
     content: "";
     position: absolute;
@@ -1188,12 +1306,14 @@ main {
     color: var(--primary-light);
 }
 
+/* Tata letak 2 kolom sejajar untuk field yang berpasangan */
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
 
+/* Grid 4 tombol nominal donasi cepat di modal donasi */
 .quick-amounts {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1220,6 +1340,7 @@ main {
     color: var(--accent);
 }
 
+/* Pesan validasi error merah di bawah input */
 .error-msg {
     color: var(--danger);
     font-size: 0.82rem;
@@ -1228,6 +1349,7 @@ main {
     min-height: 16px;
 }
 
+/* Kotak informasi/peringatan berwarna hijau lembut */
 .info-banner {
     display: flex;
     align-items: center;
@@ -1242,7 +1364,9 @@ main {
     font-size: 0.92rem;
 }
 
-/* Halaman Akun & Pencairan */
+/* =====================================================
+   14. HALAMAN AKUN, STEPPER, PROFIL & DOMPET
+   ===================================================== */
 .account-stepper {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1262,11 +1386,13 @@ main {
     transition: all var(--transition);
 }
 
+/* Tahap yang sedang berlangsung */
 .stepper-col.is-active {
     border-color: var(--primary-light);
     background: linear-gradient(135deg, var(--surface), var(--primary-soft));
 }
 
+/* Tahap yang sudah selesai (sudah login/punya rekening) */
 .stepper-col.is-done {
     border-color: var(--success);
 }
@@ -1304,6 +1430,7 @@ main {
     color: var(--text-muted);
 }
 
+/* Grid 2 kolom: Form Login di kiri, Form Daftar di kanan */
 .auth-grid {
     display: grid;
     grid-template-columns: 0.92fr 1.18fr;
@@ -1320,6 +1447,7 @@ main {
     margin-bottom: 18px;
 }
 
+/* Kartu pratinjau rekening tujuan di dalam form registrasi */
 .live-payout-preview {
     background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
     color: #ffffff;
@@ -1361,6 +1489,7 @@ main {
     white-space: nowrap;
 }
 
+/* Kartu header profil user setelah login */
 .profile-header-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1399,6 +1528,7 @@ main {
     flex-wrap: wrap;
 }
 
+/* Avatar inisial nama berukuran besar */
 .profile-avatar-lg {
     width: 58px;
     height: 58px;
@@ -1412,6 +1542,7 @@ main {
     flex-shrink: 0;
 }
 
+/* Badge rekening bank/e-wallet */
 .bank-badge {
     display: inline-flex;
     align-items: center;
@@ -1426,6 +1557,7 @@ main {
     color: var(--primary-light);
 }
 
+/* Panel form edit profil & rekening yang muncul saat tombol Edit diklik */
 .edit-profile-panel {
     background: var(--surface);
     border: 1px solid var(--primary-light);
@@ -1444,6 +1576,7 @@ main {
     margin-bottom: 32px;
 }
 
+/* Kartu kampanye di dashboard pemilik untuk melihat saldo & mencairkan dana */
 .wallet-camp-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1463,6 +1596,7 @@ main {
     box-shadow: var(--shadow-lg);
 }
 
+/* Kotak rincian 3 kolom: Terkumpul, Sudah Cair, dan Siap Tarik */
 .wallet-breakdown {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1484,11 +1618,14 @@ main {
     font-variant-numeric: tabular-nums;
 }
 
-/* Tabel */
+/* =====================================================
+   15. TABEL DATA TRANSPARANSI & PENCATATAN
+   ===================================================== */
 .table-section {
     margin-top: 40px;
 }
 
+/* Memungkinkan tabel di-scroll ke samping di layar HP */
 .table-responsive {
     overflow-x: auto;
     background: var(--surface);
@@ -1521,6 +1658,7 @@ main {
     white-space: nowrap;
 }
 
+/* Sorotan lembut saat kursor berada di atas baris tabel */
 .data-table tbody tr:hover {
     background: var(--surface-elevated);
 }
@@ -1529,6 +1667,7 @@ main {
     border-bottom: none;
 }
 
+/* Badge tanggal, kode struk, status penyaluran, dan nominal */
 .date-pill {
     display: inline-flex;
     align-items: center;
@@ -1576,6 +1715,7 @@ main {
     color: var(--accent);
 }
 
+/* Tata letak avatar inisial + nama donatur di kolom tabel */
 .donor-cell {
     display: flex;
     align-items: center;
@@ -1618,6 +1758,7 @@ main {
     font-size: 0.88rem;
 }
 
+/* Class utilitas warna teks */
 .text-primary {
     color: var(--primary-light);
 }
@@ -1630,6 +1771,7 @@ main {
     color: var(--accent);
 }
 
+/* Tampilan kosong saat pencarian/filter tidak menemukan hasil */
 .empty-state {
     grid-column: 1 / -1;
     background: var(--surface);
@@ -1640,7 +1782,9 @@ main {
     color: var(--text-muted);
 }
 
-/* Modal */
+/* =====================================================
+   16. MODAL (<dialog>), DETAIL PROGRAM & STRUK DONASI
+   ===================================================== */
 .modal {
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -1653,10 +1797,12 @@ main {
     box-shadow: var(--shadow-lg);
 }
 
+/* Variasi modal lebih lebar khusus untuk modal detail kampanye */
 .modal.modal-wide {
     max-width: 720px;
 }
 
+/* Latar belakang gelap & efek blur di belakang modal yang sedang terbuka */
 .modal::backdrop {
     background: rgba(7, 13, 25, 0.72);
     backdrop-filter: blur(4px);
@@ -1689,6 +1835,7 @@ main {
     margin-bottom: 14px;
 }
 
+/* Daftar riwayat donasi & pencairan yang dapat digulir di dalam modal detail */
 .detail-sub-list {
     display: flex;
     flex-direction: column;
@@ -1706,6 +1853,7 @@ main {
     font-size: 0.88rem;
 }
 
+/* Kotak rincian bukti struk donasi */
 .receipt-box {
     background: var(--surface-elevated);
     border: 1px solid var(--primary-light);
@@ -1734,6 +1882,7 @@ main {
     margin-bottom: 10px;
 }
 
+/* Gaya tambahan untuk ringkasan saldo & rekening di modal pencairan */
 .withdraw-summary-banner {
     margin-bottom: 16px;
     padding: 12px 14px;
@@ -1755,7 +1904,9 @@ main {
     font-size: 0.85rem;
 }
 
-/* Toast */
+/* =====================================================
+   17. NOTIFIKASI MELAYANG (TOAST)
+   ===================================================== */
 .toast-container {
     position: fixed;
     bottom: 24px;
@@ -1800,7 +1951,9 @@ main {
     }
 }
 
-/* Footer */
+/* =====================================================
+   18. FOOTER
+   ===================================================== */
 footer {
     background: var(--surface);
     border-top: 1px solid var(--border);
@@ -1815,6 +1968,10 @@ footer p + p {
     margin-top: 6px;
 }
 
+/* =====================================================
+   19. MODE CETAK (PRINT) - KHUSUS STRUK DONASI
+   Saat pengguna menekan Cetak Struk, hanya #receiptModal yang dicetak
+   ===================================================== */
 @media print {
     body > *:not(#receiptModal) {
         display: none !important;
@@ -1829,6 +1986,7 @@ footer p + p {
         max-width: 100%;
     }
 
+    /* Sembunyikan tombol aksi agar hasil cetakan struk bersih */
     #receiptModal .icon-btn,
     #receiptModal .receipt-actions,
     #receiptModal #doneReceiptBtn {
@@ -1836,8 +1994,11 @@ footer p + p {
     }
 }
 
-/* Responsive */
+/* =====================================================
+   20. RESPONSIVE DESIGN (LAYAR TABLET & MOBILE <= 900px)
+   ===================================================== */
 @media (max-width: 900px) {
+    /* Ubah grid 2/3 kolom menjadi 1 kolom bertumpuk ke bawah */
     .hero-grid,
     .auth-grid,
     .account-stepper {
@@ -1853,6 +2014,7 @@ footer p + p {
         grid-template-columns: 1fr;
     }
 
+    /* Tampilkan tombol hamburger menu khusus layar kecil */
     .mobile-only {
         display: grid;
     }
@@ -1861,6 +2023,7 @@ footer p + p {
         width: 100%;
     }
 
+    /* Tombol nominal cepat menjadi grid 2x2 */
     .quick-amounts {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1869,6 +2032,7 @@ footer p + p {
         grid-template-columns: 1fr;
     }
 
+    /* Menu navigasi disembunyikan dan diubah menjadi dropdown vertikal */
     .nav-links {
         display: none;
         flex-direction: column;
@@ -1884,6 +2048,7 @@ footer p + p {
         box-shadow: var(--shadow);
     }
 
+    /* Ditampilkan saat JS menambahkan class .open pada #navLinks */
     .nav-links.open {
         display: flex;
     }
@@ -1898,6 +2063,7 @@ footer p + p {
         text-align: center;
     }
 
+    /* Notifikasi toast memenuhi lebar bawah layar di mobile */
     .toast-container {
         left: 16px;
         right: 16px;
