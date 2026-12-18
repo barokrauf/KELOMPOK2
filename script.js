@@ -1,5 +1,11 @@
+// Mengaktifkan mode ketat (strict mode) agar JavaScript menangkap kesalahan umum lebih awal
 "use strict";
 
+/* =====================================================
+   1. KONSTANTA KONFIGURASI & PEMETAAN DATA
+   ===================================================== */
+
+// Kumpulan nama kunci (key) untuk menyimpan dan membaca data di localStorage browser
 const STORAGE_KEYS = {
     campaigns: "jk_campaigns_v5",
     transactions: "jk_transactions_v5",
@@ -9,8 +15,10 @@ const STORAGE_KEYS = {
     theme: "jk_theme"
 };
 
+// Daftar ID halaman SPA yang sah agar routing hash URL tetap aman
 const VALID_PAGES = ["beranda", "kampanye", "transparansi", "buat-kampanye", "akun"];
 
+// Daftar lengkap 9 kategori bidang kampanye (dipakai di grafik SVG)
 const ALL_CATEGORIES = [
     "Pendidikan",
     "Kesehatan",
@@ -23,6 +31,7 @@ const ALL_CATEGORIES = [
     "Infrastruktur Warga"
 ];
 
+// Pemetaan nama kategori ke class ikon Font Awesome masing-masing
 const CATEGORY_ICONS = {
     "Pendidikan": "fa-book-open",
     "Kesehatan": "fa-heart-pulse",
@@ -35,6 +44,12 @@ const CATEGORY_ICONS = {
     "Infrastruktur Warga": "fa-bridge-water"
 };
 
+/* =====================================================
+   2. DATA BAWAAN (DEFAULT)
+   Dipakai saat aplikasi pertama kali dibuka atau saat data di-reset
+   ===================================================== */
+
+// Akun penggalang dana bawaan untuk uji coba login cepat
 const defaultUsers = [
     {
         name: "M. Rizqi Mubaroq Rauf",
@@ -46,6 +61,7 @@ const defaultUsers = [
     }
 ];
 
+// Daftar 9 program kampanye awal yang mencakup seluruh bidang
 const defaultCampaigns = [
     {
         id: 1,
@@ -184,6 +200,7 @@ const defaultCampaigns = [
     }
 ];
 
+// Riwayat transaksi donasi masuk bawaan
 const defaultTransactions = [
     {
         code: "JK-804112",
@@ -235,6 +252,7 @@ const defaultTransactions = [
     }
 ];
 
+// Riwayat pencairan dana & status bukti penyaluran bawaan
 const defaultWithdrawals = [
     {
         date: "06 Des 2026",
@@ -268,10 +286,16 @@ const defaultWithdrawals = [
     }
 ];
 
+/* =====================================================
+   3. MANAJEMEN PENYIMPANAN (localStorage) & STATE APLIKASI
+   ===================================================== */
+
+// Menyalin objek/array secara mendalam (deep clone) agar data default tidak ikut berubah
 function cloneData(data) {
     return JSON.parse(JSON.stringify(data));
 }
 
+// Memuat data array dari localStorage; jika kosong/rusak, kembalikan salinan data default
 function loadStorageArray(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -283,6 +307,7 @@ function loadStorageArray(key, fallback) {
     }
 }
 
+// Memuat data sesi user yang sedang login dari localStorage
 function loadCurrentUser() {
     try {
         const raw = localStorage.getItem(STORAGE_KEYS.currentUser);
@@ -292,16 +317,19 @@ function loadCurrentUser() {
     }
 }
 
+// Inisialisasi state utama aplikasi dari localStorage
 let users = loadStorageArray(STORAGE_KEYS.users, defaultUsers);
 let currentUser = loadCurrentUser();
 let campaigns = loadStorageArray(STORAGE_KEYS.campaigns, defaultCampaigns);
 let transactions = loadStorageArray(STORAGE_KEYS.transactions, defaultTransactions);
 let withdrawals = loadStorageArray(STORAGE_KEYS.withdrawals, defaultWithdrawals);
 
-let activeStatusChip = "all";
-let latestReceiptText = "";
-let lastHeroAnimatedKey = "";
+// State UI sementara (tidak perlu disimpan permanen ke localStorage)
+let activeStatusChip = "all";     // Chip filter status yang aktif di halaman kampanye
+let latestReceiptText = "";       // Teks struk donasi terakhir untuk tombol "Salin Bukti"
+let lastHeroAnimatedKey = "";     // Penanda agar animasi counter hero hanya berjalan jika angka berubah
 
+// Menyimpan seluruh perubahan state ke localStorage
 function saveData() {
     try {
         localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
@@ -311,6 +339,7 @@ function saveData() {
         if (currentUser) {
             localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(currentUser));
         } else {
+            // Hapus sesi jika user logout
             localStorage.removeItem(STORAGE_KEYS.currentUser);
         }
     } catch (_) {
@@ -318,11 +347,17 @@ function saveData() {
     }
 }
 
+/* =====================================================
+   4. FUNGSI PEMBANTU (UTILITY / HELPER)
+   ===================================================== */
+
+// Memformat angka menjadi format mata uang Rupiah Indonesia (contoh: Rp 1.500.000)
 function formatRupiah(num) {
     const safeNum = Number.isFinite(Number(num)) ? Number(num) : 0;
     return "Rp " + safeNum.toLocaleString("id-ID");
 }
 
+// Memformat angka besar menjadi ringkas untuk label grafik (contoh: 7.3jt, 500rb)
 function formatShortRupiah(num) {
     const val = Number(num) || 0;
     if (val >= 1000000) return `${Math.round((val / 1000000) * 10) / 10}jt`;
@@ -330,6 +365,7 @@ function formatShortRupiah(num) {
     return String(val);
 }
 
+// Melindungi teks dari celah keamanan XSS saat disisipkan ke innerHTML
 function escapeHTML(str) {
     return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -339,16 +375,19 @@ function escapeHTML(str) {
         .replace(/'/g, "&#39;");
 }
 
+// Memastikan URL gambar hanya memakai protokol aman (http:// atau https://)
 function isSafeHttpUrl(url) {
     return /^https?:\/\//i.test(String(url || "").trim());
 }
 
+// Mengambil maksimal 2 huruf inisial dari nama (untuk avatar profil & donatur)
 function getInitials(name) {
     const parts = String(name || "JK").trim().split(/\s+/);
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
+// Mendapatkan tanggal hari ini dalam format Indonesia (contoh: 18 Des 2026)
 function getTodayFormatted() {
     return new Date().toLocaleDateString("id-ID", {
         day: "2-digit",
@@ -357,10 +396,12 @@ function getTodayFormatted() {
     });
 }
 
+// Membuat kode struk donasi acak 6 digit dengan awalan "JK-"
 function generateReceiptCode() {
     return "JK-" + String(Math.floor(100000 + Math.random() * 899999));
 }
 
+// Menganimasikan angka naik secara halus dari 0 ke nilai target (cubic ease-out)
 function animateCounter(el, targetValue, formatter, duration = 700) {
     if (!el) return;
     const startValue = 0;
@@ -368,6 +409,7 @@ function animateCounter(el, targetValue, formatter, duration = 700) {
 
     function step(now) {
         const progress = Math.min(1, (now - startTime) / duration);
+        // Kurva perlambatan agar angka melambat di akhir animasi
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.round(startValue + (targetValue - startValue) * eased);
         el.textContent = formatter(current);
@@ -381,6 +423,7 @@ function animateCounter(el, targetValue, formatter, duration = 700) {
     requestAnimationFrame(step);
 }
 
+// Menampilkan notifikasi melayang (toast) di pojok kanan bawah selama 3,5 detik
 function showToast(message) {
     const container = document.getElementById("toastContainer");
     if (!container) return;
@@ -391,6 +434,7 @@ function showToast(message) {
     toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${escapeHTML(message)}</span>`;
     container.appendChild(toast);
 
+    // Setelah 3,5 detik, memudarkan toast lalu menghapus elemennya dari DOM
     setTimeout(() => {
         toast.style.opacity = "0";
         toast.style.transform = "translateY(8px)";
@@ -399,6 +443,7 @@ function showToast(message) {
     }, 3500);
 }
 
+// Menutup elemen <dialog> dengan fallback atribut untuk browser lama
 function closeDialog(modal) {
     if (!modal) return;
     if (typeof modal.close === "function") {
@@ -408,6 +453,7 @@ function closeDialog(modal) {
     }
 }
 
+// Membuka elemen <dialog> sebagai modal overlay dengan fallback browser lama
 function openDialog(modal) {
     if (!modal) return;
     if (typeof modal.showModal === "function") {
@@ -417,31 +463,42 @@ function openDialog(modal) {
     }
 }
 
-/* Navigasi SPA */
+/* =====================================================
+   5. NAVIGASI SPA (SINGLE PAGE APPLICATION)
+   ===================================================== */
+
+// Berpindah antar tampilan halaman tanpa me-reload browser
 function switchPage(pageId, updateHash = true) {
+    // Jika pageId tidak dikenal, arahkan kembali ke halaman beranda
     const targetPage = VALID_PAGES.includes(pageId) ? pageId : "beranda";
 
+    // Step 1: Aktifkan hanya div .page-view yang sesuai targetPage
     document.querySelectorAll(".page-view").forEach((view) => {
         view.classList.toggle("active", view.id === "page-" + targetPage);
     });
 
+    // Step 2: Tandai link navigasi yang sedang aktif di navbar
     document.querySelectorAll(".nav-links .nav-trigger").forEach((link) => {
         link.classList.toggle("active", link.dataset.page === targetPage);
     });
 
+    // Step 3: Tutup dropdown menu mobile jika sedang terbuka
     const navLinks = document.getElementById("navLinks");
     const menuToggle = document.getElementById("menuToggle");
     if (navLinks) navLinks.classList.remove("open");
     if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
 
+    // Step 4: Perbarui URL hash (contoh: #kampanye) tanpa menambah riwayat scroll
     if (updateHash && window.location.hash !== "#" + targetPage) {
         history.replaceState(null, "", "#" + targetPage);
     }
 
+    // Step 5: Gulir ke atas halaman dan segarkan seluruh data tampilan
     window.scrollTo({ top: 0, behavior: "smooth" });
     refreshAllViews();
 }
 
+// Memasang event listener pada semua tombol/link berclass .nav-trigger & hash URL
 function initNavigation() {
     document.querySelectorAll(".nav-trigger").forEach((el) => {
         el.addEventListener("click", (e) => {
@@ -451,18 +508,22 @@ function initNavigation() {
         });
     });
 
+    // Mendukung tombol Back/Forward browser melalui perubahan hash URL
     window.addEventListener("hashchange", () => {
         const hashPage = window.location.hash.replace(/^#/, "");
         switchPage(hashPage, false);
     });
 }
 
-/* Tema, Menu Mobile, & Toggle Password */
+/* =====================================================
+   6. INISIALISASI TEMA, MENU MOBILE & TOGGLE PASSWORD
+   ===================================================== */
 function initUI() {
     const themeToggle = document.getElementById("themeToggle");
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
+    // Menerapkan class .dark-mode ke <body> dan mengganti ikon bulan/matahari
     const applyTheme = (isDark) => {
         document.body.classList.toggle("dark-mode", isDark);
         if (themeToggle) {
@@ -473,12 +534,14 @@ function initUI() {
         }
     };
 
+    // Baca preferensi tema tersimpan saat halaman pertama dibuka
     try {
         applyTheme(localStorage.getItem(STORAGE_KEYS.theme) === "dark");
     } catch (_) {
         applyTheme(false);
     }
 
+    // Event klik tombol ganti tema gelap/terang
     if (themeToggle) {
         themeToggle.addEventListener("click", () => {
             const nextDark = !document.body.classList.contains("dark-mode");
@@ -486,12 +549,14 @@ function initUI() {
                 localStorage.setItem(STORAGE_KEYS.theme, nextDark ? "dark" : "light");
             } catch (_) {}
             applyTheme(nextDark);
+            // Render ulang grafik SVG agar warna label menyesuaikan tema baru
             if (document.getElementById("page-transparansi")?.classList.contains("active")) {
                 renderCategoryChart();
             }
         });
     }
 
+    // Event klik tombol hamburger menu di layar mobile
     if (menuToggle && navLinks) {
         menuToggle.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("open");
@@ -499,6 +564,7 @@ function initUI() {
         });
     }
 
+    // Event klik ikon mata untuk menampilkan/menyembunyikan input kata sandi
     document.querySelectorAll(".eye-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             const input = document.getElementById(btn.dataset.target);
@@ -512,12 +578,18 @@ function initUI() {
     });
 }
 
-/* Kartu Kampanye */
+/* =====================================================
+   7. KARTU KAMPANYE, BERANDA & FILTER KATALOG
+   ===================================================== */
+
+// Menghitung jumlah donasi yang tercatat untuk satu judul kampanye tertentu
 function getDonorCountForCampaign(title) {
     return transactions.filter((t) => t.campaign === title).length;
 }
 
+// Membuat elemen DOM kartu kampanye lengkap beserta tombol aksi & fallback gambar
 function createCampaignCard(camp) {
+    // Hitung nilai numerik & persentase progres pendanaan secara aman
     const target = Math.max(1, Number(camp.target) || 1);
     const collected = Math.max(0, Number(camp.collected) || 0);
     const percent = Math.min(100, Math.round((collected / target) * 100));
@@ -528,6 +600,7 @@ function createCampaignCard(camp) {
     const donorCount = getDonorCountForCampaign(camp.title);
     const coverSrc = isSafeHttpUrl(camp.coverUrl) ? escapeHTML(camp.coverUrl) : "";
 
+    // Susun markup HTML kartu kampanye
     const article = document.createElement("article");
     article.className = "campaign-card";
     article.innerHTML = `
@@ -578,6 +651,7 @@ function createCampaignCard(camp) {
         </div>
     `;
 
+    // Jika gambar sampul gagal dimuat (error), tampilkan ikon fallback kategori
     const coverImg = article.querySelector(".camp-cover-img");
     const coverWrap = article.querySelector(".camp-cover-wrap");
     if (coverImg && coverWrap) {
@@ -586,6 +660,7 @@ function createCampaignCard(camp) {
         });
     }
 
+    // Pasang event klik pada tombol Donasi, Detail, dan Hapus (khusus pemilik program buatan sendiri)
     article.querySelector(".donate-btn")?.addEventListener("click", () => openDonateModal(camp.id));
     article.querySelector(".detail-btn")?.addEventListener("click", () => openCampaignDetailModal(camp.id));
     article.querySelector(".delete-camp-btn")?.addEventListener("click", () => deleteCampaign(camp.id));
@@ -593,10 +668,12 @@ function createCampaignCard(camp) {
     return article;
 }
 
+// Merender statistik hero & 3 kampanye unggulan di halaman Beranda
 function renderHome() {
     const featuredContainer = document.getElementById("featuredCampaigns");
     if (!featuredContainer) return;
 
+    // Jumlahkan total dana terkumpul & total pencairan dari seluruh kampanye
     const totalDana = campaigns.reduce((sum, item) => sum + Number(item.collected || 0), 0);
     const totalCair = campaigns.reduce((sum, item) => sum + Number(item.withdrawn || 0), 0);
     const animKey = `${totalDana}-${totalCair}-${campaigns.length}`;
@@ -605,6 +682,7 @@ function renderHome() {
     const cairEl = document.getElementById("totalCairHero");
     const kampEl = document.getElementById("totalKampanyeHero");
 
+    // Jalankan animasi angka hanya jika nilai statistik berubah
     if (animKey !== lastHeroAnimatedKey) {
         lastHeroAnimatedKey = animKey;
         animateCounter(danaEl, totalDana, formatRupiah, 700);
@@ -616,10 +694,12 @@ function renderHome() {
         if (kampEl) kampEl.textContent = `${campaigns.length} Program`;
     }
 
+    // Kosongkan wadah lalu tampilkan 3 kampanye pertama
     featuredContainer.innerHTML = "";
     campaigns.slice(0, 3).forEach((camp) => featuredContainer.appendChild(createCampaignCard(camp)));
 }
 
+// Menyaring, mengurutkan, dan merender daftar seluruh kampanye di halaman Ruang Donasi
 function updateCampaignList() {
     const listContainer = document.getElementById("allCampaignsList");
     const searchInput = document.getElementById("searchInput");
@@ -631,6 +711,7 @@ function updateCampaignList() {
     const selectedCat = categoryFilter.value;
     const sortMode = sortSelect ? sortSelect.value : "default";
 
+    // Step 1: Filter berdasarkan kata kunci, kategori bidang, dan chip status cepat
     let filtered = campaigns.filter((c) => {
         const matchText =
             String(c.title || "").toLowerCase().includes(keyword) ||
@@ -648,6 +729,7 @@ function updateCampaignList() {
         return matchText && matchCat && matchChip;
     });
 
+    // Step 2: Urutkan hasil filter sesuai pilihan dropdown Urutkan
     if (sortMode === "collected-desc") {
         filtered = [...filtered].sort((a, b) => Number(b.collected || 0) - Number(a.collected || 0));
     } else if (sortMode === "progress-desc") {
@@ -660,6 +742,7 @@ function updateCampaignList() {
         filtered = [...filtered].sort((a, b) => Number(a.daysLeft || 14) - Number(b.daysLeft || 14));
     }
 
+    // Step 3: Tampilkan hasil atau pesan kosong jika tidak ada yang cocok
     listContainer.innerHTML = "";
     if (filtered.length === 0) {
         listContainer.innerHTML = `<div class="empty-state"><p>Belum ada program yang pas dengan filter atau pencarian tersebut. Coba kombinasi lain ya.</p></div>`;
@@ -669,6 +752,7 @@ function updateCampaignList() {
     filtered.forEach((camp) => listContainer.appendChild(createCampaignCard(camp)));
 }
 
+// Memasang event listener untuk input pencarian, dropdown kategori, urutan, dan chip status
 function initCampaignFilters() {
     document.getElementById("searchInput")?.addEventListener("input", updateCampaignList);
     document.getElementById("categoryFilter")?.addEventListener("change", updateCampaignList);
@@ -677,6 +761,7 @@ function initCampaignFilters() {
     document.querySelectorAll("#quickStatusChips .filter-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
             activeStatusChip = chip.dataset.status || "all";
+            // Tandai hanya chip yang diklik dengan class .is-active
             document.querySelectorAll("#quickStatusChips .filter-chip").forEach((c) => {
                 c.classList.toggle("is-active", c === chip);
             });
@@ -685,6 +770,7 @@ function initCampaignFilters() {
     });
 }
 
+// Menghapus program buatan user sendiri setelah konfirmasi dialog
 function deleteCampaign(id) {
     if (confirm("Yakin ingin menghapus program ini dari daftar?")) {
         campaigns = campaigns.filter((c) => c.id !== id);
@@ -694,13 +780,16 @@ function deleteCampaign(id) {
     }
 }
 
-/* Modal Detail Kampanye */
+/* =====================================================
+   8. MODAL DETAIL KAMPANYE
+   ===================================================== */
 function openCampaignDetailModal(campId) {
     const modal = document.getElementById("campaignDetailModal");
     const bodyEl = document.getElementById("detailModalBody");
     const camp = campaigns.find((c) => c.id === campId);
     if (!modal || !bodyEl || !camp) return;
 
+    // Ambil riwayat donasi dan pencairan khusus untuk kampanye ini
     const campDonors = transactions.filter((t) => t.campaign === camp.title);
     const campWithdrawals = withdrawals.filter((w) => w.campaign === camp.title);
     const target = Math.max(1, Number(camp.target) || 1);
@@ -711,6 +800,7 @@ function openCampaignDetailModal(campId) {
 
     document.getElementById("detailModalTitle").innerHTML = `<i class="fa-solid fa-circle-info text-primary"></i> ${escapeHTML(camp.title)}`;
 
+    // Bangun daftar HTML riwayat donasi masuk
     const donorsHtml = campDonors.length > 0
         ? campDonors.map((d) => `
             <div class="detail-sub-item">
@@ -724,6 +814,7 @@ function openCampaignDetailModal(campId) {
         `).join("")
         : `<div class="detail-sub-item"><span class="stat-label">Belum ada donasi yang tercatat untuk program ini.</span></div>`;
 
+    // Bangun daftar HTML riwayat pencairan & bukti penyaluran
     const wdHtml = campWithdrawals.length > 0
         ? campWithdrawals.map((w) => {
             const isDone = w.proofStatus === "Tersalurkan";
@@ -743,6 +834,7 @@ function openCampaignDetailModal(campId) {
 
     const safeCover = isSafeHttpUrl(camp.coverUrl) ? escapeHTML(camp.coverUrl) : "";
 
+    // Sisipkan seluruh konten ke dalam modal detail
     bodyEl.innerHTML = `
         ${safeCover ? `<img src="${safeCover}" alt="${escapeHTML(camp.title)}" class="detail-hero-img" onerror="this.style.display='none'">` : ""}
         <div class="camp-organizer-box" style="margin-bottom:12px;">
@@ -767,6 +859,7 @@ function openCampaignDetailModal(campId) {
         <div class="detail-sub-list">${wdHtml}</div>
     `;
 
+    // Tombol di dalam modal detail untuk langsung berpindah ke modal Donasi
     bodyEl.querySelector("#detailDonateNowBtn")?.addEventListener("click", () => {
         closeDialog(modal);
         openDonateModal(camp.id);
@@ -775,12 +868,17 @@ function openCampaignDetailModal(campId) {
     openDialog(modal);
 }
 
-/* Modal Donasi & Struk */
+/* =====================================================
+   9. MODAL DONASI & BUKTI STRUK DONASI
+   ===================================================== */
+
+// Menampilkan modal bukti struk setelah transaksi donasi berhasil dicatat
 function openReceiptModal(trx) {
     const modal = document.getElementById("receiptModal");
     const bodyEl = document.getElementById("receiptBoxBody");
     if (!modal || !bodyEl) return;
 
+    // Simpan versi teks polos untuk fitur Salin Bukti (clipboard)
     latestReceiptText = [
         "BUKTI DONASI - JEJAKKEBAIKAN",
         `Kode Struk : ${trx.code}`,
@@ -803,6 +901,7 @@ function openReceiptModal(trx) {
     openDialog(modal);
 }
 
+// Membuka modal donasi cepat untuk ID kampanye yang dipilih
 function openDonateModal(id) {
     const modal = document.getElementById("donateModal");
     const camp = campaigns.find((c) => c.id === id);
@@ -811,6 +910,7 @@ function openDonateModal(id) {
     document.getElementById("donateCampaignId").value = camp.id;
     document.getElementById("modalCampaignTitle").innerHTML = `<i class="fa-solid fa-hand-holding-heart"></i> Menyumbang: ${escapeHTML(camp.title)}`;
     const donorInput = document.getElementById("donorName");
+    // Isi otomatis nama penyumbang jika user sedang login
     if (currentUser && donorInput && !donorInput.value) {
         donorInput.value = currentUser.name;
     }
@@ -820,6 +920,7 @@ function openDonateModal(id) {
     openDialog(modal);
 }
 
+// Memasang event listener untuk modal donasi, struk, detail, dan submit donasi
 function initDonateModal() {
     const modal = document.getElementById("donateModal");
     const receiptModal = document.getElementById("receiptModal");
@@ -828,17 +929,20 @@ function initDonateModal() {
     const amountInput = document.getElementById("donateAmount");
     if (!modal || !donateForm) return;
 
+    // Tutup modal donasi saat klik tombol X atau klik area luar (backdrop)
     document.getElementById("closeModal")?.addEventListener("click", () => closeDialog(modal));
     modal.addEventListener("click", (e) => {
         if (e.target === modal) closeDialog(modal);
     });
 
+    // Tutup modal struk donasi
     document.getElementById("closeReceiptModal")?.addEventListener("click", () => closeDialog(receiptModal));
     document.getElementById("doneReceiptBtn")?.addEventListener("click", () => closeDialog(receiptModal));
     receiptModal?.addEventListener("click", (e) => {
         if (e.target === receiptModal) closeDialog(receiptModal);
     });
 
+    // Salin teks bukti struk ke clipboard
     document.getElementById("copyReceiptBtn")?.addEventListener("click", async () => {
         if (!latestReceiptText) return;
         try {
@@ -849,15 +953,18 @@ function initDonateModal() {
         }
     });
 
+    // Buka dialog cetak browser (CSS @media print akan mencetak hanya modal struk)
     document.getElementById("printReceiptBtn")?.addEventListener("click", () => {
         window.print();
     });
 
+    // Tutup modal detail kampanye
     document.getElementById("closeDetailModal")?.addEventListener("click", () => closeDialog(detailModal));
     detailModal?.addEventListener("click", (e) => {
         if (e.target === detailModal) closeDialog(detailModal);
     });
 
+    // Event klik tombol pilihan nominal cepat (Rp 25rb, 50rb, 100rb, 250rb)
     document.querySelectorAll(".chip-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             if (amountInput) {
@@ -867,6 +974,7 @@ function initDonateModal() {
         });
     });
 
+    // Validasi & proses simpan saat form donasi dikirim
     donateForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const campId = Number(document.getElementById("donateCampaignId").value);
@@ -874,6 +982,7 @@ function initDonateModal() {
         const amount = Number(document.getElementById("donateAmount").value);
         const message = document.getElementById("donorMessage").value.trim() || "Semoga membawa manfaat bagi warga.";
 
+        // Bersihkan pesan error sebelumnya
         let isValid = true;
         document.getElementById("errDonorName").textContent = "";
         document.getElementById("errDonateAmount").textContent = "";
@@ -888,6 +997,7 @@ function initDonateModal() {
         }
         if (!isValid) return;
 
+        // Tambahkan dana ke kampanye & simpan transaksi baru di posisi paling atas (unshift)
         const targetCamp = campaigns.find((c) => c.id === campId);
         if (targetCamp) {
             const newTrx = {
@@ -910,7 +1020,11 @@ function initDonateModal() {
     });
 }
 
-/* Modal Bukti Penyaluran */
+/* =====================================================
+   10. MODAL UPDATE BUKTI PENYALURAN
+   ===================================================== */
+
+// Membuka modal pembaruan status & catatan bukti penyaluran untuk indeks baris tertentu
 function openProofModal(index) {
     const modal = document.getElementById("proofModal");
     const wd = withdrawals[index];
@@ -924,6 +1038,7 @@ function openProofModal(index) {
     openDialog(modal);
 }
 
+// Memasang event listener simpan laporan bukti penyaluran
 function initProofModal() {
     const modal = document.getElementById("proofModal");
     const form = document.getElementById("proofForm");
@@ -946,6 +1061,7 @@ function initProofModal() {
             return;
         }
 
+        // Perbarui status & catatan bukti lalu simpan ke localStorage
         withdrawals[idx].proofStatus = status;
         withdrawals[idx].proofNote = note;
         saveData();
@@ -955,7 +1071,11 @@ function initProofModal() {
     });
 }
 
-/* Modal Penarikan Dana */
+/* =====================================================
+   11. MODAL PENARIKAN / PENCAIRAN DANA
+   ===================================================== */
+
+// Membuka modal tarik dana (wajib login terlebih dahulu)
 function openWithdrawModal(campId) {
     if (!currentUser) {
         switchPage("akun");
@@ -966,6 +1086,7 @@ function openWithdrawModal(campId) {
     const camp = campaigns.find((c) => c.id === campId);
     if (!modal || !camp) return;
 
+    // Hitung saldo siap tarik = dana terkumpul - dana yang sudah dicairkan
     const available = Math.max(0, Number(camp.collected || 0) - Number(camp.withdrawn || 0));
     document.getElementById("withdrawCampaignId").value = camp.id;
     document.getElementById("withdrawModalTitle").innerHTML = `<i class="fa-solid fa-money-bill-transfer"></i> Cairkan Dana: ${escapeHTML(camp.title)}`;
@@ -978,6 +1099,7 @@ function openWithdrawModal(campId) {
     openDialog(modal);
 }
 
+// Memasang event listener validasi & pencatatan pencairan dana
 function initWithdrawModal() {
     const modal = document.getElementById("withdrawModal");
     const form = document.getElementById("withdrawForm");
@@ -1019,6 +1141,7 @@ function initWithdrawModal() {
 
         if (!valid) return;
 
+        // Tambahkan total withdrawn kampanye & catat riwayat pencairan baru
         targetCamp.withdrawn = Number(targetCamp.withdrawn || 0) + amount;
         withdrawals.unshift({
             date: getTodayFormatted(),
@@ -1039,15 +1162,21 @@ function initWithdrawModal() {
     });
 }
 
-/* Grafik & Halaman Buku Kas Terbuka */
+/* =====================================================
+   12. GRAFIK SVG & HALAMAN BUKU KAS TERBUKA
+   ===================================================== */
+
+// Merender grafik batang SVG perbandingan dana masuk vs dana dicairkan per kategori
 function renderCategoryChart() {
     const container = document.getElementById("categoryChartContainer");
     if (!container) return;
 
+    // Sesuaikan warna label & garis dasar dengan tema aktif (gelap/terang)
     const isDark = document.body.classList.contains("dark-mode");
     const labelColor = isDark ? "#cbd5e1" : "#334155";
     const gridColor = isDark ? "rgba(148, 163, 184, 0.16)" : "rgba(15, 23, 42, 0.09)";
 
+    // Hitung akumulasi dana masuk & cair untuk tiap kategori
     const dataByCat = ALL_CATEGORIES.map((cat) => {
         const matching = campaigns.filter((c) => c.category === cat);
         return {
@@ -1057,11 +1186,13 @@ function renderCategoryChart() {
         };
     });
 
+    // Tentukan skala maksimum vertikal grafik agar semua batang proporsional
     const maxVal = Math.max(
         1000000,
         ...dataByCat.map((d) => Math.max(d.collected, d.withdrawn))
     );
 
+    // Parameter dimensi bidang gambar SVG
     const svgW = 1060;
     const svgH = 240;
     const padLeft = 24;
@@ -1072,6 +1203,7 @@ function renderCategoryChart() {
     const groupW = (svgW - padLeft - padRight) / dataByCat.length;
     const barW = Math.min(34, (groupW - 28) / 2);
 
+    // Bangun elemen SVG (garis sumbu, 2 batang per kategori, label angka & nama kategori)
     const barsMarkup = dataByCat.map((item, i) => {
         const centerX = padLeft + i * groupW + groupW / 2;
         const hIn = (item.collected / maxVal) * plotH;
@@ -1083,6 +1215,7 @@ function renderCategoryChart() {
         const yOut = padTop + plotH - hOut;
 
         const shortIn = formatShortRupiah(item.collected);
+        // Singkatkan nama kategori yang terlalu panjang agar tidak bertumpuk
         const shortLabelsMap = {
             "Keagamaan & Rumah Ibadah": "Keagamaan",
             "Hewan & Satwa": "Hewan & Satwa",
@@ -1112,11 +1245,13 @@ function renderCategoryChart() {
     `;
 }
 
+// Merender seluruh isi halaman Buku Kas Terbuka (ringkasan, grafik, tabel donasi & pencairan)
 function renderTransparency() {
     const tbody = document.getElementById("transactionTableBody");
     const wbody = document.getElementById("withdrawalTableBody");
     if (!tbody || !wbody) return;
 
+    // Hitung dan tampilkan 3 angka ringkasan utama
     const totalIn = campaigns.reduce((sum, c) => sum + Number(c.collected || 0), 0);
     const totalOut = campaigns.reduce((sum, c) => sum + Number(c.withdrawn || 0), 0);
     const balance = Math.max(0, totalIn - totalOut);
@@ -1125,8 +1260,10 @@ function renderTransparency() {
     document.getElementById("transTotalOut").textContent = formatRupiah(totalOut);
     document.getElementById("transBalance").textContent = formatRupiah(balance);
 
+    // Perbarui grafik batang per bidang
     renderCategoryChart();
 
+    // Isi tabel catatan donasi masuk
     tbody.innerHTML = "";
     transactions.forEach((trx) => {
         const row = document.createElement("tr");
@@ -1148,6 +1285,7 @@ function renderTransparency() {
         tbody.appendChild(row);
     });
 
+    // Isi tabel catatan pencairan dana & tombol Update Bukti
     wbody.innerHTML = "";
     if (withdrawals.length === 0) {
         wbody.innerHTML = `<tr><td colspan="6" class="stat-label">Belum ada catatan pencairan dana.</td></tr>`;
@@ -1181,6 +1319,7 @@ function renderTransparency() {
     });
 }
 
+// Tombol untuk mengembalikan seluruh catatan program, donasi, dan pencairan ke data awal
 function initResetButton() {
     document.getElementById("resetDataBtn")?.addEventListener("click", () => {
         if (confirm("Kembalikan seluruh catatan program, donasi, dan pencairan ke data bawaan?")) {
@@ -1195,7 +1334,11 @@ function initResetButton() {
     });
 }
 
-/* Halaman Buka Galang Dana */
+/* =====================================================
+   13. HALAMAN BUKA GALANG DANA (BUAT KAMPANYE BARU)
+   ===================================================== */
+
+// Menyesuaikan banner status login dan status aktif/nonaktif tombol Tayangkan Program
 function renderCreateCampaignState() {
     const notice = document.getElementById("campaignAuthNotice");
     const submitBtn = document.getElementById("submitCampaignBtn");
@@ -1225,12 +1368,14 @@ function renderCreateCampaignState() {
     }
 }
 
+// Memasang event listener toggle URL gambar kustom & validasi submit form kampanye baru
 function initCreateCampaign() {
     const form = document.getElementById("createCampaignForm");
     const presetSelect = document.getElementById("campCoverPreset");
     const customGroup = document.getElementById("customCoverGroup");
     if (!form) return;
 
+    // Tampilkan input URL manual hanya ketika user memilih opsi "URL Gambar Sendiri..."
     presetSelect?.addEventListener("change", () => {
         if (customGroup) {
             customGroup.style.display = presetSelect.value === "custom" ? "block" : "none";
@@ -1255,6 +1400,7 @@ function initCreateCampaign() {
         const customUrl = document.getElementById("campCoverUrl")?.value.trim() || "";
         const coverUrl = presetVal === "custom" ? customUrl : presetVal;
 
+        // Bersihkan semua pesan error sebelumnya di dalam form
         document.querySelectorAll("#createCampaignForm .error-msg").forEach((el) => {
             el.textContent = "";
         });
@@ -1287,6 +1433,7 @@ function initCreateCampaign() {
         }
         if (!valid) return;
 
+        // Simpan program baru di urutan paling atas (menggunakan Date.now() sebagai ID unik)
         campaigns.unshift({
             id: Date.now(),
             title,
@@ -1313,7 +1460,11 @@ function initCreateCampaign() {
     });
 }
 
-/* Halaman Akun, Edit Profil & Pencairan */
+/* =====================================================
+   14. HALAMAN AKUN, EDIT PROFIL & DASHBOARD PENCAIRAN
+   ===================================================== */
+
+// Memperbarui kartu pratinjau rekening tujuan secara langsung saat user mengisi form daftar
 function updateLiveRegisterPreview() {
     const nameVal = document.getElementById("regName")?.value.trim();
     const bankVal = document.getElementById("regBank")?.value;
@@ -1347,6 +1498,7 @@ function updateLiveRegisterPreview() {
     }
 }
 
+// Memperbarui indikator status 3 langkah (Stepper) sesuai kondisi login user
 function updateAccountStepper() {
     const s1 = document.getElementById("stepCol1");
     const s2 = document.getElementById("stepCol2");
@@ -1374,6 +1526,7 @@ function updateAccountStepper() {
     }
 }
 
+// Memasang seluruh event listener untuk login, registrasi, isi contoh, edit profil, & logout
 function initAccountForms() {
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
@@ -1383,11 +1536,13 @@ function initAccountForms() {
     const logoutBtn = document.getElementById("logoutBtn");
     const fillDemoBtn = document.getElementById("fillDemoRegBtn");
 
+    // Perbarui pratinjau rekening setiap kali input nama/bank/no rekening berubah
     ["regName", "regBank", "regAccountNum"].forEach((id) => {
         document.getElementById(id)?.addEventListener("input", updateLiveRegisterPreview);
         document.getElementById(id)?.addEventListener("change", updateLiveRegisterPreview);
     });
 
+    // Tampilkan/sembunyikan panel form Edit Profil & Rekening
     toggleEditBtn?.addEventListener("click", () => {
         if (!currentUser || !editProfileForm) return;
         const willShow = editProfileForm.style.display === "none";
@@ -1403,10 +1558,12 @@ function initAccountForms() {
         editProfileForm.style.display = willShow ? "block" : "none";
     });
 
+    // Tutup panel edit profil tanpa menyimpan
     cancelEditBtn?.addEventListener("click", () => {
         if (editProfileForm) editProfileForm.style.display = "none";
     });
 
+    // Validasi & simpan perubahan profil beserta rekening tujuan
     editProfileForm?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!currentUser) return;
@@ -1440,6 +1597,7 @@ function initAccountForms() {
         }
         if (!valid) return;
 
+        // Perbarui data sesi aktif dan sinkronkan ke dalam array users
         currentUser.name = name;
         currentUser.phone = phone;
         currentUser.bank = bank;
@@ -1456,6 +1614,7 @@ function initAccountForms() {
         showToast("Profil dan rekening tujuan berhasil diperbarui!");
     });
 
+    // Tombol pintas mengisi form daftar dengan data dummy unik agar mudah diuji
     fillDemoBtn?.addEventListener("click", () => {
         const suffix = String(Math.floor(100 + Math.random() * 899));
         document.getElementById("regName").value = "Siti Nur Haliza";
@@ -1468,6 +1627,7 @@ function initAccountForms() {
         showToast("Contoh data akun baru sudah terisi otomatis.");
     });
 
+    // Proses masuk (login) dengan mencocokkan email & kata sandi di array users
     loginForm?.addEventListener("submit", (e) => {
         e.preventDefault();
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
@@ -1490,6 +1650,7 @@ function initAccountForms() {
         showToast(`Selamat datang kembali, ${currentUser.name}!`);
     });
 
+    // Proses pendaftaran (registrasi) akun penggalang baru
     registerForm?.addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("regName").value.trim();
@@ -1535,6 +1696,7 @@ function initAccountForms() {
 
         if (!valid) return;
 
+        // Simpan user baru dan langsung aktifkan sebagai sesi login saat ini
         const newUser = { name, phone, email, password, bank, accountNum };
         users.push(newUser);
         currentUser = newUser;
@@ -1545,6 +1707,7 @@ function initAccountForms() {
         showToast("Akun berhasil dibuat! Kamu sudah bisa buka galang dana.");
     });
 
+    // Proses keluar (logout) dan bersihkan sesi aktif
     logoutBtn?.addEventListener("click", () => {
         currentUser = null;
         if (editProfileForm) editProfileForm.style.display = "none";
@@ -1554,6 +1717,7 @@ function initAccountForms() {
     });
 }
 
+// Merender tampilan halaman Akun (beralih antara form login/daftar dan dashboard pemilik)
 function renderAccountDashboard() {
     const navLabel = document.getElementById("navAccountLabel");
     const authSection = document.getElementById("authSection");
@@ -1563,6 +1727,7 @@ function renderAccountDashboard() {
 
     if (!authSection || !dashboardSection) return;
 
+    // Jika belum login, tampilkan form login & registrasi
     if (!currentUser) {
         if (navLabel) navLabel.textContent = "Masuk / Daftar";
         authSection.style.display = "grid";
@@ -1570,15 +1735,18 @@ function renderAccountDashboard() {
         return;
     }
 
+    // Jika sudah login, tampilkan nama depan di navbar & buka dashboard
     if (navLabel) navLabel.textContent = currentUser.name.split(" ")[0];
     authSection.style.display = "none";
     dashboardSection.style.display = "block";
 
+    // Isi data profil pada header dashboard
     document.getElementById("profileAvatar").textContent = getInitials(currentUser.name);
     document.getElementById("profileName").textContent = currentUser.name;
     document.getElementById("profileEmail").textContent = `${currentUser.email} • ${currentUser.phone}`;
     document.getElementById("profileBank").innerHTML = `<i class="fa-solid fa-building-columns"></i> ${escapeHTML(currentUser.bank)} - ${escapeHTML(currentUser.accountNum)}`;
 
+    // Hitung total donasi masuk, cair, dan saldo siap tarik khusus program milik user
     const myCamps = campaigns.filter((c) => c.ownerEmail === currentUser.email);
     const totalCollected = myCamps.reduce((s, c) => s + Number(c.collected || 0), 0);
     const totalWithdrawn = myCamps.reduce((s, c) => s + Number(c.withdrawn || 0), 0);
@@ -1591,6 +1759,7 @@ function renderAccountDashboard() {
     const myListEl = document.getElementById("myCampaignsList");
     myListEl.innerHTML = "";
 
+    // Jika user belum memiliki program, tampilkan ajakan membuat program pertama
     if (myCamps.length === 0) {
         myListEl.innerHTML = `
             <div class="empty-state">
@@ -1602,6 +1771,7 @@ function renderAccountDashboard() {
         return;
     }
 
+    // Render kartu dompet untuk masing-masing program milik user
     myCamps.forEach((camp) => {
         const collected = Number(camp.collected || 0);
         const withdrawn = Number(camp.withdrawn || 0);
@@ -1640,6 +1810,11 @@ function renderAccountDashboard() {
     });
 }
 
+/* =====================================================
+   15. SINKRONISASI TAMPILAN & INISIALISASI AWAL
+   ===================================================== */
+
+// Menyegarkan seluruh bagian UI agar semua angka dan daftar selalu sinkron
 function refreshAllViews() {
     renderHome();
     updateCampaignList();
@@ -1648,6 +1823,7 @@ function refreshAllViews() {
     renderAccountDashboard();
 }
 
+// Titik awal eksekusi setelah seluruh struktur HTML (DOM) selesai dimuat
 document.addEventListener("DOMContentLoaded", () => {
     initUI();
     initNavigation();
@@ -1659,6 +1835,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCreateCampaign();
     initAccountForms();
 
+    // Buka halaman sesuai hash URL saat ini, atau default ke "beranda"
     const initialPage = window.location.hash.replace(/^#/, "");
     switchPage(VALID_PAGES.includes(initialPage) ? initialPage : "beranda", false);
 });
