@@ -1,36 +1,61 @@
+<!-- Mendeklarasikan dokumen sebagai HTML5 -->
 <!DOCTYPE html>
+<!-- Tag root HTML dengan bahasa utama Bahasa Indonesia (id) -->
 <html lang="id">
+
+<!-- Bagian <head>: menyimpan metadata, judul tab, ikon, font, dan pemanggilan CSS -->
 <head>
+    <!-- Mengatur pengodean karakter agar mendukung semua simbol dan huruf (UTF-8) -->
     <meta charset="UTF-8">
+    <!-- Mengatur tampilan responsif agar menyesuaikan lebar layar HP, tablet, atau desktop -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul halaman yang tampil di tab browser -->
     <title>JejakKebaikan - Urun Dana & Donasi Terbuka Berbasis Komunitas</title>
+    <!-- Ikon kecil (favicon) yang tampil di tab browser -->
     <link rel="icon" type="image/jpeg" href="assets/logo-jejakkebaikan.jpg.jpeg">
+    <!-- Preconnect untuk mempercepat pemuatan font dari Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Memuat font kustom: Bricolage Grotesque (judul) dan Inter (teks isi) -->
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat library ikon Font Awesome versi 6.4.0 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Menghubungkan file stylesheet eksternal (style.css) -->
     <link rel="stylesheet" href="style.css">
 </head>
+
+<!-- Bagian <body>: seluruh konten visual yang tampil di halaman web -->
 <body>
+    <!-- ===================================================== -->
+    <!-- HEADER / NAVBAR: Bilah navigasi atas yang selalu menempel -->
+    <!-- ===================================================== -->
     <header class="navbar">
         <div class="container nav-container">
+            <!-- Langkah 1: Logo & nama situs (diklik akan kembali ke halaman Beranda) -->
             <a href="#beranda" class="logo nav-trigger" data-page="beranda">
                 <span class="logo-icon">
+                    <!-- Jika file gambar gagal dimuat, onerror menyembunyikan elemen img -->
                     <img src="assets/ikon-jejakkebaikan.jpg.jpeg" alt="Logo JejakKebaikan" onerror="this.style.display='none'">
                 </span>
                 Jejak<span>Kebaikan</span>
             </a>
 
+            <!-- Langkah 2: Daftar menu navigasi utama (SPA berbasis data-page) -->
             <nav aria-label="Navigasi Utama">
                 <ul class="nav-links" id="navLinks">
+                    <!-- Menu menuju halaman Beranda (aktif secara default) -->
                     <li><a href="#beranda" class="nav-trigger active" data-page="beranda">Beranda</a></li>
+                    <!-- Menu menuju katalog semua kampanye donasi -->
                     <li><a href="#kampanye" class="nav-trigger" data-page="kampanye">Ruang Donasi & Aksi</a></li>
+                    <!-- Menu menuju halaman transparansi & laporan buku kas -->
                     <li><a href="#transparansi" class="nav-trigger" data-page="transparansi">Buku Kas Terbuka</a></li>
+                    <!-- Tombol menu utama untuk membuka form galang dana baru -->
                     <li>
                         <a href="#buat-kampanye" class="btn-nav nav-trigger" data-page="buat-kampanye">
                             <i class="fa-solid fa-plus"></i> Buka Galang Dana
                         </a>
                     </li>
+                    <!-- Tombol/pil akun: label berubah otomatis oleh JS saat user sudah login -->
                     <li>
                         <a href="#akun" class="nav-account-pill nav-trigger" data-page="akun" id="navAccountBtn">
                             <i class="fa-solid fa-user-circle"></i>
@@ -40,10 +65,13 @@
                 </ul>
             </nav>
 
+            <!-- Langkah 3: Tombol aksi tambahan (ganti tema gelap/terang & tombol menu mobile) -->
             <div class="nav-actions">
+                <!-- Tombol untuk beralih antara Light Mode dan Dark Mode -->
                 <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti Tema" aria-pressed="false">
                     <i class="fa-solid fa-moon"></i>
                 </button>
+                <!-- Tombol hamburger menu khusus tampilan layar kecil (mobile) -->
                 <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -51,63 +79,81 @@
         </div>
     </header>
 
+    <!-- ===================================================== -->
+    <!-- MAIN: Wadah utama yang menampung 5 tampilan halaman SPA -->
+    <!-- ===================================================== -->
     <main>
-        <!-- HALAMAN 1: BERANDA -->
+        <!-- ================================================= -->
+        <!-- HALAMAN 1: BERANDA (tampil pertama kali via .active) -->
+        <!-- ================================================= -->
         <div id="page-beranda" class="page-view active">
+            <!-- Bagian Hero: Judul utama, ajakan aksi (CTA), dan ringkasan statistik langsung -->
             <section class="hero">
                 <div class="container hero-grid">
+                    <!-- Kolom kiri: Teks sambutan & tombol navigasi cepat -->
                     <div class="hero-content">
                         <span class="badge"><i class="fa-solid fa-file-shield"></i> Gotong Royong Terbuka • Jujur & Terukur</span>
                         <h1>Niat Baik yang <span>Tumbuh Bersama</span> di Sekitar Kita</h1>
                         <p>Tidak perlu menunggu besar untuk mulai membantu. Di JejakKebaikan, setiap rupiah urunan warga tercatat rapi—mulai dari membuka galang dana, menyalurkan bantuan, hingga menarik dana ke rekening pelaksana secara terbuka.</p>
                         <div class="hero-buttons">
+                            <!-- Tombol arahkan ke halaman Ruang Donasi -->
                             <button type="button" class="btn btn-primary nav-trigger" data-page="kampanye">
                                 <i class="fa-solid fa-hand-holding-heart"></i> Ikut Menyumbang
                             </button>
+                            <!-- Tombol arahkan ke halaman Akun & Pencairan -->
                             <button type="button" class="btn btn-outline nav-trigger" data-page="akun">
                                 <i class="fa-solid fa-wallet"></i> Ruang Penggalang & Pencairan
                             </button>
                         </div>
                     </div>
 
+                    <!-- Kolom kanan: Kartu statistik komunitas (nilainya dihitung otomatis oleh JS) -->
                     <div class="hero-stats-card">
                         <h3><i class="fa-solid fa-chart-pie"></i> Denyut Kas Komunitas</h3>
                         <div class="stat-item">
                             <span class="stat-label">Urunan Donasi Terkumpul</span>
+                            <!-- Diisi animasi angka total dana oleh script.js -->
                             <strong class="stat-value" id="totalDanaHero">Rp 0</strong>
                         </div>
                         <div class="stat-item">
                             <span class="stat-label">Dana Tersalurkan ke Lapangan</span>
+                            <!-- Diisi animasi angka total pencairan oleh script.js -->
                             <strong class="stat-value" id="totalCairHero">Rp 0</strong>
                         </div>
                         <div class="stat-item">
                             <span class="stat-label">Gerakan Warga Berjalan</span>
+                            <!-- Diisi jumlah total kampanye aktif oleh script.js -->
                             <strong class="stat-value" id="totalKampanyeHero">0 Program</strong>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- Bagian Penjelasan Alur Kerja: 4 langkah menggunakan platform -->
             <section class="section bg-alt">
                 <div class="container">
                     <h2 class="text-center">Bagaimana Kebaikan Dikelola Dari Awal Sampai Cair</h2>
                     <p class="section-intro">Empat langkah sederhana agar penggalang dana mudah bekerja dan donatur tenang memantau ke mana dananya pergi.</p>
                     <div class="steps-grid">
+                        <!-- Langkah 1: Registrasi akun & rekening -->
                         <article class="step-card">
                             <div class="step-number">1</div>
                             <h3>Siapkan Akun & Rekening</h3>
                             <p>Daftarkan identitas komunitas atau pribadi lengkap dengan nomor rekening bank maupun e-wallet penerima pencairan.</p>
                         </article>
+                        <!-- Langkah 2: Membuat kampanye baru -->
                         <article class="step-card">
                             <div class="step-number">2</div>
                             <h3>Ceritakan Kebutuhan Nyata</h3>
                             <p>Susun program bantuan yang jelas—mulai dari target dana, gambar sampul, hingga rencana belanja kebutuhan warga.</p>
                         </article>
+                        <!-- Langkah 3: Proses donasi -->
                         <article class="step-card">
                             <div class="step-number">3</div>
                             <h3>Patungan Kebaikan Warga</h3>
                             <p>Siapa saja bisa ikut menyumbang, mendapatkan kode struk donasi, dan melihat dananya tercatat di buku kas.</p>
                         </article>
+                        <!-- Langkah 4: Pencairan & pelaporan bukti -->
                         <article class="step-card">
                             <div class="step-number">4</div>
                             <h3>Cairkan & Unggah Bukti</h3>
@@ -117,6 +163,7 @@
                 </div>
             </section>
 
+            <!-- Bagian Program Unggulan: menampilkan 3 kampanye teratas dari JavaScript -->
             <section class="section">
                 <div class="container">
                     <div class="section-header">
@@ -125,25 +172,32 @@
                             Lihat Semua Program <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
+                    <!-- Wadah kosong yang akan diisi kartu kampanye secara dinamis oleh renderHome() -->
                     <div class="campaign-grid" id="featuredCampaigns"></div>
                 </div>
             </section>
         </div>
 
-        <!-- HALAMAN 2: RUANG DONASI & AKSI -->
+        <!-- ================================================= -->
+        <!-- HALAMAN 2: RUANG DONASI & AKSI (Daftar Semua Kampanye) -->
+        <!-- ================================================= -->
         <div id="page-kampanye" class="page-view">
             <section class="section">
                 <div class="container">
+                    <!-- Judul & deskripsi halaman katalog -->
                     <div class="page-header">
                         <h1>Temukan Program Yang Ingin Kamu Kuatkan</h1>
                         <p>Saring berdasarkan bidang, status progres, atau kata kunci untuk menemukan aksi warga yang paling dekat dengan kepedulianmu.</p>
                     </div>
 
+                    <!-- Langkah 1: Baris pencarian teks dan filter kategori bidang -->
                     <div class="filter-bar" aria-label="Filter Ruang Donasi & Aksi">
+                        <!-- Kotak pencarian kata kunci -->
                         <div class="search-box">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="searchInput" placeholder="Cari judul program, komunitas, atau kebutuhan...">
                         </div>
+                        <!-- Dropdown filter bidang/kategori kampanye -->
                         <select id="categoryFilter" aria-label="Filter Kategori">
                             <option value="Semua">Semua Bidang</option>
                             <option value="Pendidikan">Pendidikan</option>
@@ -158,12 +212,15 @@
                         </select>
                     </div>
 
+                    <!-- Langkah 2: Baris chip filter cepat (status progres) dan dropdown pengurutan -->
                     <div class="quick-filter-row">
+                        <!-- Grup tombol filter cepat berdasarkan status kampanye -->
                         <div class="chip-group" id="quickStatusChips" role="group" aria-label="Filter Cepat Progres">
                             <button type="button" class="filter-chip is-active" data-status="all">Semua Program</button>
                             <button type="button" class="filter-chip" data-status="nearly">Hampir Tercapai (70%+)</button>
                             <button type="button" class="filter-chip" data-status="urgent">Tenggat Terdekat</button>
                         </div>
+                        <!-- Dropdown untuk mengurutkan daftar kampanye -->
                         <div class="sort-wrap">
                             <label for="sortCampaignSelect"><i class="fa-solid fa-arrow-up-wide-short"></i> Urutkan:</label>
                             <select id="sortCampaignSelect">
@@ -175,21 +232,27 @@
                         </div>
                     </div>
 
+                    <!-- Langkah 3: Wadah grid semua kartu kampanye (diisi dinamis oleh updateCampaignList()) -->
                     <div class="campaign-grid" id="allCampaignsList"></div>
                 </div>
             </section>
         </div>
 
-        <!-- HALAMAN 3: BUKU KAS TERBUKA -->
+        <!-- ================================================= -->
+        <!-- HALAMAN 3: BUKU KAS TERBUKA (Transparansi & Laporan) -->
+        <!-- ================================================= -->
         <div id="page-transparansi" class="page-view">
             <section class="section">
                 <div class="container">
+                    <!-- Judul & deskripsi halaman transparansi -->
                     <div class="page-header">
                         <h1>Buku Kas Terbuka & Catatan Penyaluran</h1>
                         <p>Kepercayaan tumbuh dari keterbukaan. Lihat rekap dana masuk, dana yang sudah ditarik pelaksana, grafik per bidang, bukti penyaluran, serta sisa kas yang masih tersimpan.</p>
                     </div>
 
+                    <!-- Langkah 1: Tiga kartu ringkasan arus kas keseluruhan -->
                     <div class="summary-cards">
+                        <!-- Total seluruh donasi yang masuk -->
                         <article class="summary-card-item">
                             <div class="summary-icon"><i class="fa-solid fa-wallet"></i></div>
                             <div>
@@ -197,6 +260,7 @@
                                 <h2 id="transTotalIn" class="text-primary">Rp 0</h2>
                             </div>
                         </article>
+                        <!-- Total seluruh dana yang sudah dicairkan -->
                         <article class="summary-card-item is-success">
                             <div class="summary-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
                             <div>
@@ -204,6 +268,7 @@
                                 <h2 id="transTotalOut" class="text-success">Rp 0</h2>
                             </div>
                         </article>
+                        <!-- Selisih dana masuk dikurangi dana cair (saldo tersedia di kas) -->
                         <article class="summary-card-item is-accent">
                             <div class="summary-icon"><i class="fa-solid fa-piggy-bank"></i></div>
                             <div>
@@ -213,20 +278,25 @@
                         </article>
                     </div>
 
+                    <!-- Langkah 2: Grafik batang SVG perbandingan dana masuk vs dicairkan per bidang -->
                     <section class="chart-card" aria-label="Grafik Arus Kas per Bidang">
                         <div class="chart-header">
                             <h3><i class="fa-solid fa-chart-column text-primary"></i> Perbandingan Dana Masuk vs. Dicairkan per Bidang</h3>
+                            <!-- Legenda warna grafik -->
                             <div class="chart-legend">
                                 <span><i class="legend-dot in"></i>Donasi Masuk</span>
                                 <span><i class="legend-dot out"></i>Sudah Dicairkan</span>
                             </div>
                         </div>
+                        <!-- Wadah grafik SVG yang dirender otomatis oleh renderCategoryChart() -->
                         <div class="chart-svg-wrap" id="categoryChartContainer"></div>
                     </section>
 
+                    <!-- Langkah 3: Tabel riwayat donasi masuk -->
                     <div class="table-section">
                         <div class="section-header">
                             <h2><i class="fa-solid fa-receipt"></i> Catatan Donasi Masuk</h2>
+                            <!-- Tombol untuk mereset seluruh data localStorage ke data default awal -->
                             <button id="resetDataBtn" type="button" class="btn btn-outline btn-sm">
                                 <i class="fa-solid fa-rotate-left"></i> Kembalikan Data Bawaan
                             </button>
@@ -242,11 +312,13 @@
                                         <th>Pesan & Doa</th>
                                     </tr>
                                 </thead>
+                                <!-- Baris transaksi donasi diisi dinamis oleh renderTransparency() -->
                                 <tbody id="transactionTableBody"></tbody>
                             </table>
                         </div>
                     </div>
 
+                    <!-- Langkah 4: Tabel riwayat pencairan dana & laporan bukti penyaluran -->
                     <div class="table-section">
                         <div class="section-header">
                             <h2><i class="fa-solid fa-hand-holding-dollar"></i> Catatan Pencairan & Bukti Penyaluran</h2>
@@ -263,6 +335,7 @@
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
+                                <!-- Baris riwayat pencairan diisi dinamis oleh renderTransparency() -->
                                 <tbody id="withdrawalTableBody"></tbody>
                             </table>
                         </div>
@@ -271,24 +344,31 @@
             </section>
         </div>
 
-        <!-- HALAMAN 4: BUKA GALANG DANA -->
+        <!-- ================================================= -->
+        <!-- HALAMAN 4: BUKA GALANG DANA (Form Kampanye Baru) -->
+        <!-- ================================================= -->
         <div id="page-buat-kampanye" class="page-view">
             <section class="section">
                 <div class="container form-container">
+                    <!-- Judul & deskripsi halaman buat kampanye -->
                     <div class="page-header">
                         <h1>Mulai Galang Dana Baru</h1>
                         <p>Tuliskan kebutuhan warga secara jujur dan jelas. Programmu akan otomatis terhubung ke akun agar proses pencairan dananya tertib.</p>
                     </div>
 
+                    <!-- Banner status login: menampilkan info akun aktif atau ajakan login -->
                     <div id="campaignAuthNotice" class="info-banner"></div>
 
+                    <!-- Form pembuatan program baru (novalidate agar validasi ditangani custom oleh JS) -->
                     <form id="createCampaignForm" class="card-form" novalidate>
+                        <!-- Input judul program -->
                         <div class="form-group">
                             <label for="campTitle"><i class="fa-solid fa-heading"></i> Judul Program *</label>
                             <input type="text" id="campTitle" placeholder="Contoh: Perbaikan Atap Balai Belajar Warga">
                             <small class="error-msg" id="errTitle"></small>
                         </div>
 
+                        <!-- Baris 2 kolom: Bidang & Target Dana -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="campCategory"><i class="fa-solid fa-layer-group"></i> Bidang *</label>
@@ -314,6 +394,7 @@
                             </div>
                         </div>
 
+                        <!-- Baris 2 kolom: Nama Komunitas/Koordinator & Durasi Hari -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="campOrganizer"><i class="fa-solid fa-users-gear"></i> Nama Komunitas / Koordinator *</label>
@@ -327,6 +408,7 @@
                             </div>
                         </div>
 
+                        <!-- Pilihan preset gambar sampul kampanye (bisa pilih opsi custom URL) -->
                         <div class="form-group">
                             <label for="campCoverPreset"><i class="fa-solid fa-image"></i> Preset Gambar Sampul</label>
                             <select id="campCoverPreset">
@@ -343,18 +425,21 @@
                             </select>
                         </div>
 
+                        <!-- Input URL gambar kustom (tersembunyi kecuali user memilih "URL Gambar Sendiri...") -->
                         <div class="form-group" id="customCoverGroup" style="display: none;">
                             <label for="campCoverUrl"><i class="fa-solid fa-link"></i> URL Gambar Sampul Kustom</label>
                             <input type="url" id="campCoverUrl" placeholder="https://contoh.com/gambar-program.jpg">
                             <small class="error-msg" id="errCoverUrl"></small>
                         </div>
 
+                        <!-- Textarea cerita kondisi & rincian penggunaan dana -->
                         <div class="form-group">
                             <label for="campDesc"><i class="fa-solid fa-clipboard-list"></i> Cerita Kondisi & Rincian Anggaran *</label>
                             <textarea id="campDesc" rows="4" placeholder="Ceritakan situasi di lapangan dan bagaimana dana akan dipakai (minimal 20 karakter)..."></textarea>
                             <small class="error-msg" id="errDesc"></small>
                         </div>
 
+                        <!-- Tombol submit untuk menerbitkan kampanye (otomatis disabled jika belum login) -->
                         <button type="submit" id="submitCampaignBtn" class="btn btn-primary btn-full">
                             <i class="fa-solid fa-bullhorn"></i> Tayangkan Program
                         </button>
@@ -363,15 +448,19 @@
             </section>
         </div>
 
+        <!-- ================================================= -->
         <!-- HALAMAN 5: AKUN, DOMPET & PENARIKAN DANA -->
+        <!-- ================================================= -->
         <div id="page-akun" class="page-view">
             <section class="section">
                 <div class="container">
+                    <!-- Judul & deskripsi halaman akun -->
                     <div class="page-header">
                         <h1>Akun Penggalang & Pencairan Dana</h1>
                         <p>Masuk atau daftarkan akun beserta rekening tujuan agar kamu bisa mengelola kampanye, memperbarui profil, dan mencairkan dana yang sudah terkumpul.</p>
                     </div>
 
+                    <!-- Langkah 1: Indikator progres (Stepper) 3 tahap akun hingga pencairan -->
                     <div class="account-stepper" aria-label="Tahapan Akun & Pencairan">
                         <div class="stepper-col is-active" id="stepCol1">
                             <div class="stepper-badge">1</div>
@@ -396,7 +485,9 @@
                         </div>
                     </div>
 
+                    <!-- Langkah 2: Bagian Autentikasi (tampil saat user BELUM login) -->
                     <div id="authSection" class="auth-grid">
+                        <!-- Form Masuk (Login) dengan data akun bawaan terisi awal -->
                         <form id="loginForm" class="card-form" novalidate>
                             <div class="card-top-bar">
                                 <div>
@@ -405,6 +496,7 @@
                                 </div>
                             </div>
 
+                            <!-- Input email login -->
                             <div class="form-group">
                                 <label for="loginEmail"><i class="fa-solid fa-envelope"></i> Alamat Email</label>
                                 <div class="input-icon-wrap">
@@ -414,6 +506,7 @@
                                 <small class="error-msg" id="errLoginEmail"></small>
                             </div>
 
+                            <!-- Input kata sandi login dengan tombol lihat/sembunyikan password -->
                             <div class="form-group">
                                 <label for="loginPassword"><i class="fa-solid fa-lock"></i> Kata Sandi</label>
                                 <div class="input-icon-wrap">
@@ -431,17 +524,20 @@
                             </button>
                         </form>
 
+                        <!-- Form Daftar Akun Baru (Registrasi) -->
                         <form id="registerForm" class="card-form is-accent-top" novalidate>
                             <div class="card-top-bar">
                                 <div>
                                     <h2><i class="fa-solid fa-user-plus text-primary"></i> Daftar Akun Penggalang</h2>
                                     <p class="stat-label">Isi data diri dan rekening tujuan pencairan dana.</p>
                                 </div>
+                                <!-- Tombol pintas untuk mengisi contoh data dummy secara otomatis -->
                                 <button type="button" id="fillDemoRegBtn" class="btn btn-outline btn-sm">
                                     <i class="fa-solid fa-wand-magic-sparkles"></i> Isi Contoh
                                 </button>
                             </div>
 
+                            <!-- Kartu pratinjau langsung rekening tujuan yang diperbarui real-time saat user mengetik -->
                             <div class="live-payout-preview">
                                 <div>
                                     <small>Pratinjau Rekening Pencairan</small>
@@ -453,6 +549,7 @@
                                 </span>
                             </div>
 
+                            <!-- Baris 2 kolom: Nama Lengkap & Nomor WhatsApp -->
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="regName"><i class="fa-solid fa-id-card"></i> Nama Lengkap / Komunitas *</label>
@@ -472,6 +569,7 @@
                                 </div>
                             </div>
 
+                            <!-- Baris 2 kolom: Email & Kata Sandi -->
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="regEmail"><i class="fa-solid fa-envelope"></i> Email *</label>
@@ -494,6 +592,7 @@
                                 </div>
                             </div>
 
+                            <!-- Baris 2 kolom: Pilihan Bank/E-Wallet & Nomor Rekening/HP -->
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="regBank"><i class="fa-solid fa-building-columns"></i> Bank / E-Wallet Tujuan *</label>
@@ -524,18 +623,23 @@
                         </form>
                     </div>
 
+                    <!-- Langkah 3: Dashboard Penggalang (tampil hanya saat user SUDAH login) -->
                     <div id="dashboardSection" style="display: none;">
+                        <!-- Kartu header profil pengguna -->
                         <div class="profile-header-card">
                             <div class="profile-info">
+                                <!-- Avatar lingkaran berisi inisial nama -->
                                 <div class="profile-avatar-lg" id="profileAvatar">RM</div>
                                 <div>
                                     <h2 id="profileName">Nama Pengguna</h2>
                                     <p class="stat-label" id="profileEmail">email@domain.com</p>
+                                    <!-- Badge bank & nomor rekening tujuan pencairan -->
                                     <span class="bank-badge" id="profileBank">
                                         <i class="fa-solid fa-building-columns"></i> Bank BRI - 000000
                                     </span>
                                 </div>
                             </div>
+                            <!-- Tombol aksi di dashboard profil -->
                             <div class="profile-actions">
                                 <button type="button" id="toggleEditProfileBtn" class="btn btn-outline btn-sm">
                                     <i class="fa-solid fa-pen-to-square"></i> Edit Profil & Rekening
@@ -549,6 +653,7 @@
                             </div>
                         </div>
 
+                        <!-- Panel form edit profil & rekening (tersembunyi sampai tombol Edit diklik) -->
                         <form id="editProfileForm" class="edit-profile-panel" style="display: none;" novalidate>
                             <div class="card-top-bar edit-profile-bar">
                                 <div>
@@ -596,6 +701,7 @@
                             </button>
                         </form>
 
+                        <!-- Ringkasan dompet khusus kampanye milik pengguna yang sedang login -->
                         <div class="summary-cards dashboard-summary">
                             <article class="summary-card-item">
                                 <div class="summary-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
@@ -620,6 +726,7 @@
                             </article>
                         </div>
 
+                        <!-- Daftar program milik pengguna lengkap dengan tombol pencairan dana -->
                         <div class="section-header">
                             <h2><i class="fa-solid fa-folder-open text-primary"></i> Program Yang Kamu Kelola</h2>
                         </div>
@@ -630,7 +737,11 @@
         </div>
     </main>
 
-    <!-- Modal Donasi Cepat -->
+    <!-- ===================================================== -->
+    <!-- KUMPULAN MODAL (<dialog>) UNTUK INTERAKSI POP-UP      -->
+    <!-- ===================================================== -->
+
+    <!-- Modal 1: Donasi Cepat -->
     <dialog id="donateModal" class="modal" aria-labelledby="modalCampaignTitle">
         <div class="modal-content">
             <div class="modal-header">
@@ -640,12 +751,15 @@
                 </button>
             </div>
             <form id="donateForm" novalidate>
+                <!-- Menyimpan ID kampanye tujuan secara tersembunyi -->
                 <input type="hidden" id="donateCampaignId">
+                <!-- Input nama donatur -->
                 <div class="form-group">
                     <label for="donorName"><i class="fa-solid fa-user"></i> Nama Penyumbang (boleh tulis Hamba Allah)</label>
                     <input type="text" id="donorName" placeholder="Contoh: Rizqi Mubaroq" required>
                     <small class="error-msg" id="errDonorName"></small>
                 </div>
+                <!-- Input nominal donasi + tombol pilihan nominal cepat -->
                 <div class="form-group">
                     <label for="donateAmount"><i class="fa-solid fa-coins"></i> Nominal Donasi (Minimal Rp 10.000)</label>
                     <input type="number" id="donateAmount" placeholder="50000" min="10000" step="1000" required>
@@ -657,6 +771,7 @@
                     </div>
                     <small class="error-msg" id="errDonateAmount"></small>
                 </div>
+                <!-- Input pesan / doa dukungan -->
                 <div class="form-group">
                     <label for="donorMessage"><i class="fa-solid fa-comment-dots"></i> Pesan atau Doa Penguat</label>
                     <textarea id="donorMessage" rows="2" placeholder="Semoga lekas pulih dan membawa manfaat luas..."></textarea>
@@ -668,7 +783,7 @@
         </div>
     </dialog>
 
-    <!-- Modal Struk Donasi -->
+    <!-- Modal 2: Bukti Struk Donasi (muncul setelah donasi berhasil dicatat) -->
     <dialog id="receiptModal" class="modal" aria-labelledby="receiptModalTitle">
         <div class="modal-content">
             <div class="modal-header">
@@ -677,7 +792,9 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
+            <!-- Isi rincian struk (kode, tanggal, nama, nominal, pesan) diisi oleh JS -->
             <div class="receipt-box" id="receiptBoxBody"></div>
+            <!-- Tombol utilitas salin teks struk & cetak (print) -->
             <div class="receipt-actions">
                 <button type="button" id="copyReceiptBtn" class="btn btn-outline btn-sm">
                     <i class="fa-regular fa-copy"></i> Salin Bukti
@@ -690,7 +807,7 @@
         </div>
     </dialog>
 
-    <!-- Modal Detail Kampanye -->
+    <!-- Modal 3: Detail Lengkap Kampanye & Riwayat Donasi/Pencairan -->
     <dialog id="campaignDetailModal" class="modal modal-wide" aria-labelledby="detailModalTitle">
         <div class="modal-content">
             <div class="modal-header">
@@ -699,11 +816,12 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
+            <!-- Konten detail kampanye dirender dinamis oleh openCampaignDetailModal() -->
             <div id="detailModalBody"></div>
         </div>
     </dialog>
 
-    <!-- Modal Update Bukti Penyaluran -->
+    <!-- Modal 4: Pembaruan Laporan Bukti Penyaluran (di halaman Buku Kas) -->
     <dialog id="proofModal" class="modal" aria-labelledby="proofModalTitle">
         <div class="modal-content">
             <div class="modal-header">
@@ -713,6 +831,7 @@
                 </button>
             </div>
             <form id="proofForm" novalidate>
+                <!-- Menyimpan indeks baris data pencairan yang sedang diperbarui -->
                 <input type="hidden" id="proofWithdrawalIndex">
                 <div class="form-group">
                     <label for="proofStatus"><i class="fa-solid fa-list-check"></i> Status Penyaluran</label>
@@ -733,7 +852,7 @@
         </div>
     </dialog>
 
-    <!-- Modal Penarikan Dana -->
+    <!-- Modal 5: Penarikan / Pencairan Dana Program -->
     <dialog id="withdrawModal" class="modal" aria-labelledby="withdrawModalTitle">
         <div class="modal-content">
             <div class="modal-header">
@@ -743,7 +862,9 @@
                 </button>
             </div>
             <form id="withdrawForm" novalidate>
+                <!-- Menyimpan ID kampanye yang saldonya sedang ditarik -->
                 <input type="hidden" id="withdrawCampaignId">
+                <!-- Info saldo siap tarik dan rekening penerima milik user -->
                 <div class="info-banner withdraw-summary-banner">
                     <div>
                         <span class="stat-label block-label">Saldo Siap Tarik:</span>
@@ -755,12 +876,14 @@
                     </div>
                 </div>
 
+                <!-- Input nominal pencairan -->
                 <div class="form-group">
                     <label for="withdrawAmount"><i class="fa-solid fa-coins"></i> Nominal Pencairan (Minimal Rp 50.000)</label>
                     <input type="number" id="withdrawAmount" placeholder="Contoh: 1000000" min="50000" step="1000" required>
                     <small class="error-msg" id="errWithdrawAmount"></small>
                 </div>
 
+                <!-- Input penjelasan keperluan penggunaan dana -->
                 <div class="form-group">
                     <label for="withdrawPurpose"><i class="fa-solid fa-clipboard-check"></i> Rincian Keperluan Penyaluran *</label>
                     <textarea id="withdrawPurpose" rows="3" placeholder="Contoh: Pembelian 150 paket buku tulis dan rak kayu tahap 1..." required></textarea>
@@ -774,8 +897,12 @@
         </div>
     </dialog>
 
+    <!-- Wadah notifikasi melayang (toast) di pojok kanan bawah -->
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
+    <!-- ===================================================== -->
+    <!-- FOOTER: Informasi hak cipta & daftar anggota kelompok -->
+    <!-- ===================================================== -->
     <footer>
         <div class="container">
             <p>&copy; 2026 JejakKebaikan — Ruang Patungan & Donasi Terbuka Berbasis Komunitas (Kelompok 2).</p>
@@ -783,6 +910,7 @@
         </div>
     </footer>
 
+    <!-- Menghubungkan file JavaScript utama di bagian paling akhir agar seluruh DOM dimuat lebih dulu -->
     <script src="script.js"></script>
 </body>
 </html>
